@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسلادیسون | استعلام هوشمند قیمت — آخرین مرحله امنیت</title>
+  <title>تسلادیسون - استعلام هوشمند قیمت | آخرین مرحله امنیت</title>
 
   <!-- Persian Font: Vazirmatn -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -46,7 +46,44 @@
       overflow-x: hidden;
     }
 
-    /* Custom Range Slider: Navy & Orange only */
+    /* EXACT LOGO CONTAINERS & ZERO-DEFORMATION RULES */
+    .td-header-logo-box {
+      background: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 12px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .td-invoice-logo-box {
+      height: 48px;
+      width: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .td-logo-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .td-logo-svg {
+      height: 100%;
+      width: auto;
+      display: none;
+    }
+
+    /* Custom Range Slider: Navy & Orange */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -102,45 +139,109 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #1D3557;
     }
+
+    /* CLEAN PRINT STYLES FOR OFFICIAL PRE-INVOICE */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1D3557 !important;
+      }
+
+      .no-print,
+      header,
+      footer,
+      #heroSection,
+      #serviceSelectorSection,
+      #configFormSection,
+      #tierCardsWrapper,
+      #leadSectionWrapper,
+      #toastBox,
+      #settingsModal {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      #resultsSection {
+        display: block !important;
+        margin: 0 !important;
+      }
+
+      #officialInvoiceCard {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1.5px solid #1D3557 !important;
+        border-radius: 16px !important;
+        margin: 0 !important;
+        page-break-inside: avoid;
+      }
+
+      .td-invoice-logo-box {
+        height: 52px !important;
+        width: auto !important;
+      }
+
+      .td-logo-img,
+      .td-logo-svg {
+        max-height: 52px !important;
+        width: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-orange/30 selection:text-navy">
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand Identity & Official TD Logo -->
-      <a href="#top" onclick="resetToHome(event)" class="flex items-center gap-3 group min-w-0">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-white p-1.5 shadow-sm group-hover:ring-2 group-hover:ring-orange transition-all">
-          <!-- Official Geometric TD Monogram: Sharp Navy T (left) + Energetic Orange D (right) -->
-          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی رسمی تسلادیسون">
-            <!-- Sharp-angled Navy T -->
-            <path d="M6,12 L59,12 L59,28 L39,28 L39,88 L23,76 L23,28 L6,28 Z" fill="#1D3557" />
-            <polygon points="6,28 23,28 23,40" fill="#1D3557" />
-            <!-- Energetic Orange D with clean vertical gap -->
-            <path d="M66,12 L75,12 C87,12 94,19 94,32 L94,65 L69,88 L47,88 L47,44 L62,56 L62,72 L68,72 L79,62 L79,32 C79,27 76,25 71,25 L66,25 Z" fill="#F4A261" />
+  <!-- ==================== MAIN HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b border-white/10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Crisp White Container, Zero Deformation) + Title & Slogan -->
+      <a href="#top" onclick="resetToHome(event)" class="flex items-center gap-3.5 group min-w-0">
+        <div class="td-header-logo-box transition-transform group-hover:scale-[1.02]">
+          <img
+            src="logo.png"
+            alt="لوگوی تسلادیسون"
+            class="td-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="140 230 720 555" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" class="td-logo-svg" style="height:100%;width:auto;display:none;" aria-label="لوگوی تسلادیسون">
+            <path fill="#234671" d="M 173 262 H 609 V 372 H 446 V 752 L 337 670 V 372 H 283 V 453 L 173 372 Z"/>
+            <path fill="#F59B0B" d="M 663 262 H 718 A 109 109 0 0 1 827 372 V 616 L 644 752 H 500 V 453 L 609 535 V 643 L 718 561 V 372 H 663 Z"/>
           </svg>
         </div>
 
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-2">
-            <span class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">تسلادیسون</span>
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">تسلادیسون</span>
             <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/10 text-orange border border-white/15">TeslaDison</span>
           </div>
-          <span class="text-[11px] sm:text-xs font-bold text-orange truncate">
+          <span class="text-[11px] sm:text-xs font-bold text-orange truncate mt-0.5">
             تسلادیسون، آخرین مرحله امنیت.
           </span>
         </div>
       </a>
 
-      <!-- Right Controls: Subtle Live Sync Pill (Navy/Gray, NEVER green) + Settings Gear -->
+      <!-- Right Controls: Live Sync Status Pill + Discreet Settings Gear -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <button
           type="button"
           id="syncPillBtn"
           onclick="handleHeaderSyncClick()"
-          title="وضعیت اتصال به لیست قیمت روز"
-          class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs text-slate-200 transition-colors"
+          title="وضعیت اتصال به لیست قیمت روز گوگل شیت"
+          class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs text-slate-100 transition-colors"
         >
           <span id="syncPillDot" class="w-2 h-2 rounded-full bg-orange"></span>
           <span id="syncPillText" class="font-bold">در حال دریافت قیمت روز...</span>
@@ -149,13 +250,15 @@
         <button
           type="button"
           onclick="openSettingsModal()"
-          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all active:scale-95"
+          title="تنظیمات و اتصال"
+          aria-label="تنظیمات و اتصال"
+          class="inline-flex items-center justify-center w-10 h-10 sm:w-auto sm:px-3.5 sm:gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-bold transition-all active:scale-95"
         >
-          <svg class="w-4 h-4 text-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 text-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
-          <span>تنظیمات</span>
+          <span class="hidden sm:inline">تنظیمات</span>
         </button>
       </div>
     </div>
@@ -165,7 +268,7 @@
   <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9">
 
     <!-- HERO SECTION -->
-    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden mb-8">
+    <section id="heroSection" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden mb-8 no-print">
       <div class="absolute top-0 left-0 w-44 h-44 bg-orange/10 rounded-br-full pointer-events-none"></div>
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="max-w-2xl space-y-3">
@@ -209,14 +312,14 @@
       </div>
     </section>
 
-    <!-- STEP 1: SERVICE SELECTOR -->
-    <section class="mb-7" aria-label="انتخاب خدمت">
+    <!-- STEP 1: SERVICE SELECTOR TABS -->
+    <section id="serviceSelectorSection" class="mb-7 no-print" aria-label="انتخاب خدمت">
       <div class="flex items-center justify-between mb-3.5">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-navy text-white text-sm font-extrabold flex items-center justify-center">۱</span>
           <h2 class="text-base sm:text-lg font-extrabold text-navy">خدمت مورد نظر خود را انتخاب کنید</h2>
         </div>
-        <span class="text-xs text-metallic hidden sm:inline">دزدگیر اماکن، دوربین مداربسته و جک پارکینگ</span>
+        <span class="text-xs text-metallic hidden sm:inline">دزدگیر اماکن | دوربین مداربسته | جک درب پارکینگ</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -292,7 +395,7 @@
     </section>
 
     <!-- STEP 2: CONFIGURATION FORM -->
-    <section class="mb-9">
+    <section id="configFormSection" class="mb-9 no-print">
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <!-- Form Header -->
         <div class="bg-softbg border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -309,16 +412,6 @@
 
           <!-- ==================== SERVICE 1: ALARM ==================== -->
           <div id="form-alarm" class="service-form space-y-6">
-            <!-- Environment Type -->
-            <div>
-              <label class="block text-sm font-bold text-navy mb-2.5">نوع محیط نصب:</label>
-              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                <button type="button" onclick="setAlarm('env', 'home')" data-alarm-env="home" class="alarm-env-btn p-3.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all text-center">منزل</button>
-                <button type="button" onclick="setAlarm('env', 'shop')" data-alarm-env="shop" class="alarm-env-btn p-3.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all text-center">مغازه</button>
-                <button type="button" onclick="setAlarm('env', 'villa')" data-alarm-env="villa" class="alarm-env-btn p-3.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all text-center">ویلا / محیط باز</button>
-              </div>
-            </div>
-
             <!-- Sensors & Speakers Counters -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <!-- Extra Indoor PIR -->
@@ -328,9 +421,9 @@
                   <div class="text-[11px] text-metallic">۱ چشمی داخل پک پایه موجود است</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="stepAlarm('pirIn', -1, 0, 10)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
+                  <button type="button" onclick="stepAlarm('pirIn', -1, 0, 12)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
                   <span id="val-alarm-pirIn" class="w-7 text-center font-extrabold text-navy">۱</span>
-                  <button type="button" onclick="stepAlarm('pirIn', 1, 0, 10)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
+                  <button type="button" onclick="stepAlarm('pirIn', 1, 0, 12)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
                 </div>
               </div>
 
@@ -341,9 +434,9 @@
                   <div class="text-[11px] text-metallic">ضدخطا مخصوص حیاط و بالکن</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="stepAlarm('pirOut', -1, 0, 6)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
+                  <button type="button" onclick="stepAlarm('pirOut', -1, 0, 8)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
                   <span id="val-alarm-pirOut" class="w-7 text-center font-extrabold text-navy">۰</span>
-                  <button type="button" onclick="stepAlarm('pirOut', 1, 0, 6)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
+                  <button type="button" onclick="stepAlarm('pirOut', 1, 0, 8)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
                 </div>
               </div>
 
@@ -354,22 +447,22 @@
                   <div class="text-[11px] text-metallic">روی شیشه، دیوار یا کرکره</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="stepAlarm('shock', -1, 0, 10)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
+                  <button type="button" onclick="stepAlarm('shock', -1, 0, 12)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
                   <span id="val-alarm-shock" class="w-7 text-center font-extrabold text-navy">۱</span>
-                  <button type="button" onclick="stepAlarm('shock', 1, 0, 10)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
+                  <button type="button" onclick="stepAlarm('shock', 1, 0, 12)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
                 </div>
               </div>
 
-              <!-- Door/Window Magnets -->
+              <!-- Magnetic Sensors -->
               <div class="p-4 rounded-2xl bg-softbg border border-slate-200 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-sm font-bold text-navy">سنسور مگنت درب و پنجره</div>
                   <div class="text-[11px] text-metallic">تشخیص باز شدن درب و پنجره</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" onclick="stepAlarm('magnet', -1, 0, 10)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
+                  <button type="button" onclick="stepAlarm('magnet', -1, 0, 12)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-navy font-extrabold text-lg hover:border-navy active:scale-95">-</button>
                   <span id="val-alarm-magnet" class="w-7 text-center font-extrabold text-navy">۱</span>
-                  <button type="button" onclick="stepAlarm('magnet', 1, 0, 10)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
+                  <button type="button" onclick="stepAlarm('magnet', 1, 0, 12)" class="w-9 h-9 rounded-xl bg-navy text-white font-extrabold text-lg hover:bg-navy-dark active:scale-95">+</button>
                 </div>
               </div>
 
@@ -387,32 +480,50 @@
               </div>
             </div>
 
-            <!-- Wire Length & Ducting -->
-            <div class="p-5 rounded-2xl bg-softbg border border-slate-200 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="alarmWireSlider" class="text-sm font-bold text-navy">متراژ تقریبی سیم‌کشی (متر):</label>
-                <span class="px-3 py-1 rounded-lg bg-navy text-white text-sm font-bold">
-                  <span id="val-alarm-wire">۲۵</span> متر
-                </span>
-              </div>
-              <input id="alarmWireSlider" type="range" min="10" max="150" step="5" value="25" oninput="setAlarm('wire', Number(this.value))" class="w-full" />
-              <div class="flex justify-between text-[11px] text-metallic">
-                <span>۱۰ متر</span>
-                <span>۸۰ متر</span>
-                <span>۱۵۰ متر</span>
+            <!-- Wire Meters & Hidden Route / Duct Meters -->
+            <div class="p-5 rounded-2xl bg-softbg border border-slate-200 space-y-5">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="alarmWireSlider" class="text-sm font-bold text-navy">متراژ تقریبی سیم‌کشی (متر):</label>
+                  <span class="px-3 py-1 rounded-lg bg-navy text-white text-sm font-bold">
+                    <span id="val-alarm-wire">۲۵</span> متر
+                  </span>
+                </div>
+                <input id="alarmWireSlider" type="range" min="10" max="150" step="5" value="25" oninput="setAlarm('wire', Number(this.value))" class="w-full" />
+                <div class="flex justify-between text-[11px] text-metallic">
+                  <span>۱۰ متر</span>
+                  <span>۸۰ متر</span>
+                  <span>۱۵۰ متر</span>
+                </div>
               </div>
 
-              <div class="pt-3 border-t border-slate-200">
-                <div class="text-sm font-bold text-navy mb-2.5">مسیر عبور سیم‌ها:</div>
+              <div class="pt-4 border-t border-slate-200 space-y-4">
+                <div class="text-sm font-bold text-navy">مسیر عبور سیم و داکت‌کشی:</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button type="button" onclick="setAlarm('duct', false)" data-alarm-duct="false" class="alarm-duct-btn p-3.5 rounded-xl border-2 text-right transition-all">
-                    <div class="text-xs sm:text-sm font-extrabold text-navy">مسیر مخفی بدون داکت (پیشنهادی)</div>
-                    <div class="text-[11px] text-metallic mt-0.5">استفاده از سقف کاذب و نور مخفی برای صرفه‌جویی در هزینه داکت</div>
+                  <button type="button" onclick="setAlarmHiddenRoute(true)" data-alarm-hidden="true" class="alarm-hidden-btn p-3.5 rounded-xl border-2 text-right transition-all">
+                    <div class="text-xs sm:text-sm font-extrabold text-navy">مسیر مخفی دارد (پیشنهاد تسلادیسون)</div>
+                    <div class="text-[11px] text-metallic mt-0.5">استفاده از سقف کاذب و نور مخفی برای حذف یا کاهش چشمگیر داکت</div>
                   </button>
-                  <button type="button" onclick="setAlarm('duct', true)" data-alarm-duct="true" class="alarm-duct-btn p-3.5 rounded-xl border-2 text-right transition-all">
-                    <div class="text-xs sm:text-sm font-extrabold text-navy">نیاز به داکت‌کشی روی دیوار</div>
-                    <div class="text-[11px] text-metallic mt-0.5">افزودن قیمت خرید داکت و اجرت داکت‌کشی به پیش‌فاکتور</div>
+                  <button type="button" onclick="setAlarmHiddenRoute(false)" data-alarm-hidden="false" class="alarm-hidden-btn p-3.5 rounded-xl border-2 text-right transition-all">
+                    <div class="text-xs sm:text-sm font-extrabold text-navy">مسیر مخفی ندارد (نیاز به داکت‌کشی)</div>
+                    <div class="text-[11px] text-metallic mt-0.5">تعیین متراژ داکت مورد نیاز روی دیوار</div>
                   </button>
+                </div>
+
+                <!-- Duct Meters Slider -->
+                <div id="alarmDuctBox" class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label for="alarmDuctSlider" class="text-xs sm:text-sm font-bold text-navy">متراژ داکت‌کشی مورد نیاز (متر):</label>
+                    <span class="px-3 py-1 rounded-lg bg-orange/25 text-navy text-xs sm:text-sm font-extrabold">
+                      <span id="val-alarm-ductMeters">۰</span> متر
+                    </span>
+                  </div>
+                  <input id="alarmDuctSlider" type="range" min="0" max="150" step="5" value="0" oninput="setAlarm('ductMeters', Number(this.value))" class="w-full" />
+                  <div class="flex justify-between text-[11px] text-metallic">
+                    <span>۰ متر (بدون داکت)</span>
+                    <span>۷۵ متر</span>
+                    <span>۱۵۰ متر</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -462,7 +573,7 @@
               </div>
             </div>
 
-            <!-- Auto Recorder Info / Zero Camera Error -->
+            <!-- Auto Recorder Info / Zero Camera Warning -->
             <div id="cctvAutoRecorderBar" class="p-3.5 rounded-xl bg-navy/5 border border-navy/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
               <span class="font-bold text-navy">انتخاب هوشمند دستگاه ضبط و تغذیه:</span>
               <span id="cctvAutoRecorderText" class="font-extrabold text-navy bg-orange/25 px-3 py-1 rounded-lg">DVR ۴ کانال + پاور مرکزی</span>
@@ -495,10 +606,10 @@
               </div>
             </div>
 
-            <!-- Cable Length (Auto-suggested as totalCams * 15m, editable) & Hidden Path -->
+            <!-- Cable Length & Hidden Path -->
             <div class="p-5 rounded-2xl bg-softbg border border-slate-200 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="cctvCableSlider" id="cctvCableLabel" class="text-sm font-bold text-navy">متراژ تقریبی کابل (پیشنهاد خودکار ۱۵ متر برای هر دوربین):</label>
+                <label for="cctvCableSlider" class="text-sm font-bold text-navy">متراژ تقریبی کابل (پیشنهاد خودکار ۱۵ متر برای هر دوربین):</label>
                 <span class="px-3 py-1 rounded-lg bg-navy text-white text-sm font-bold">
                   <span id="val-cctv-cable">۶۰</span> متر
                 </span>
@@ -511,14 +622,14 @@
               </div>
 
               <div class="pt-3 border-t border-slate-200">
-                <div class="text-sm font-bold text-navy mb-2.5">مسیر مخفی کابل‌کشی (سقف کاذب / نور مخفی):</div>
+                <div class="text-sm font-bold text-navy mb-2.5">مسیر مخفی / سقف کاذب برای کابل‌کشی:</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button type="button" onclick="setCctv('hiddenPath', true)" data-cctv-hidden="true" class="cctv-hidden-btn p-3.5 rounded-xl border-2 text-right transition-all">
-                    <div class="text-xs sm:text-sm font-extrabold text-navy">مسیر مخفی دارد (پیشنهاد تسلادیسون)</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-navy">بله، مسیر مخفی دارد (پیشنهاد تسلادیسون)</div>
                     <div class="text-[11px] text-metallic mt-0.5">اجرای بسیار تمیز از سقف کاذب و نور مخفی + حذف هزینه داکت اضافه</div>
                   </button>
                   <button type="button" onclick="setCctv('hiddenPath', false)" data-cctv-hidden="false" class="cctv-hidden-btn p-3.5 rounded-xl border-2 text-right transition-all">
-                    <div class="text-xs sm:text-sm font-extrabold text-navy">مسیر مخفی ندارد (نیاز به داکت‌کشی)</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-navy">خیر، نیاز به داکت‌کشی دارد</div>
                     <div class="text-[11px] text-metallic mt-0.5">محاسبه خرید و اجرت داکت‌کشی استاندارد روی دیوار</div>
                   </button>
                 </div>
@@ -528,8 +639,8 @@
 
           <!-- ==================== SERVICE 3: PARKING JACK ==================== -->
           <div id="form-jack" class="service-form hidden space-y-6">
-            <!-- Gate Type & Supply Mode -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- Gate Type -->
               <div>
                 <label class="block text-sm font-bold text-navy mb-2.5">نوع درب پارکینگ:</label>
                 <div class="grid grid-cols-2 gap-3">
@@ -544,28 +655,29 @@
                 </div>
               </div>
 
+              <!-- Purchase Mode -->
               <div>
                 <label class="block text-sm font-bold text-navy mb-2.5">نحوه تامین دستگاه جک:</label>
                 <div class="grid grid-cols-2 gap-3">
                   <button type="button" onclick="setJack('supply', 'buy')" data-jack-supply="buy" class="jack-supply-btn p-4 rounded-xl border-2 text-right transition-all">
-                    <div class="font-extrabold text-sm text-navy">خرید پک کامل + نصب</div>
-                    <div class="text-[11px] text-metallic mt-0.5">تامین و نصب از تسلادیسون</div>
+                    <div class="font-extrabold text-sm text-navy">خرید پک + نصب از تسلادیسون</div>
+                    <div class="text-[11px] text-metallic mt-0.5">تامین کامل با گارانتی و اجرت ویژه</div>
                   </button>
                   <button type="button" onclick="setJack('supply', 'installOnly')" data-jack-supply="installOnly" class="jack-supply-btn p-4 rounded-xl border-2 text-right transition-all">
-                    <div class="font-extrabold text-sm text-navy">جک را خودم دارم (فقط نصب)</div>
-                    <div class="text-[11px] text-metallic mt-0.5">اجرت نصب تخصصی و تراز</div>
+                    <div class="font-extrabold text-sm text-navy">فقط نصب (جک از مشتری)</div>
+                    <div class="text-[11px] text-metallic mt-0.5">اجرت نصب تخصصی و تراز دقیق</div>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- Infrastructure Ready -->
+            <!-- Infrastructure -->
             <div class="p-4 sm:p-5 rounded-2xl bg-softbg border border-slate-200 space-y-3">
               <div class="text-sm font-bold text-navy">آیا زیرسازی (ناودونی، میلگرد و کابل‌کشی) انجام شده است؟</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" onclick="setJack('infraReady', false)" data-jack-infra="false" class="jack-infra-btn p-3.5 rounded-xl border-2 text-right transition-all">
-                  <div class="text-xs sm:text-sm font-extrabold text-navy">خیر، زیرسازی آماده نیست</div>
-                  <div class="text-[11px] text-metallic mt-0.5">تامین لوازم زیرسازی (ناودونی، میلگرد، کابل ۳×۱ و سیم زوج)</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-navy">خیر، نیاز به لوازم زیرسازی دارد</div>
+                  <div class="text-[11px] text-metallic mt-0.5">شامل ناودونی ۸، میلگرد، کابل ۳×۱ و سیم زوج استاندارد</div>
                 </button>
                 <button type="button" onclick="setJack('infraReady', true)" data-jack-infra="true" class="jack-infra-btn p-3.5 rounded-xl border-2 text-right transition-all">
                   <div class="text-xs sm:text-sm font-extrabold text-navy">بله، زیرسازی از قبل آماده است</div>
@@ -576,11 +688,11 @@
 
             <!-- Electric Lock -->
             <div>
-              <label class="block text-sm font-bold text-navy mb-2.5">قفل برقی (محافظ بازوهای جک در برابر فشار بیرونی):</label>
+              <label class="block text-sm font-bold text-navy mb-2.5">انتخاب قفل برقی (محافظ بازوهای جک در برابر فشار بیرونی):</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <button type="button" onclick="setJack('lock', 'none')" data-jack-lock="none" class="jack-lock-btn p-3.5 rounded-xl border-2 text-center transition-all">
-                  <div class="text-xs sm:text-sm font-extrabold text-navy">بدون قفل برقی</div>
-                  <div class="text-[11px] text-metallic mt-0.5">پیشنهاد نمی‌شود</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-navy">ندارد</div>
+                  <div class="text-[11px] text-metallic mt-0.5">بدون قفل برقی</div>
                 </button>
                 <button type="button" onclick="setJack('lock', 'kavian')" data-jack-lock="kavian" class="jack-lock-btn p-3.5 rounded-xl border-2 text-center transition-all">
                   <div class="text-xs sm:text-sm font-extrabold text-navy">کاویان</div>
@@ -591,7 +703,7 @@
                   <div class="text-[11px] text-metallic mt-0.5">پیشنهادی و پرفروش</div>
                 </button>
                 <button type="button" onclick="setJack('lock', 'cisa')" data-jack-lock="cisa" class="jack-lock-btn p-3.5 rounded-xl border-2 text-center transition-all">
-                  <div class="text-xs sm:text-sm font-extrabold text-navy">سینا / چیزا ایتالیا</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-navy">سینا ایتالیا</div>
                   <div class="text-[11px] text-metallic mt-0.5">ضدسرقت و ممتاز</div>
                 </button>
               </div>
@@ -619,152 +731,268 @@
       </div>
     </section>
 
-    <!-- STEP 3: ESTIMATE RESULTS & TIER COMPARISON -->
+    <!-- STEP 3: PACKAGE TIERS + OFFICIAL PRE-INVOICE CARD -->
     <section id="resultsSection" class="hidden mb-10 animate-fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-7 h-7 rounded-lg bg-navy text-white text-sm font-extrabold flex items-center justify-center">۳</span>
+
+      <!-- 3a) Selectable Package Tier Cards -->
+      <div id="tierCardsWrapper" class="mb-8 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-navy text-white text-sm font-extrabold flex items-center justify-center">۳</span>
+            <div>
+              <h2 class="text-base sm:text-xl font-extrabold text-navy">انتخاب بسته و مقایسه برآورد قیمت</h2>
+              <p class="text-xs text-metallic mt-0.5">روی هر بسته کلیک کنید تا جزئیات کامل آن در پیش‌فاکتور رسمی پایین نمایش داده شود</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- 3b) OFFICIAL PRE-INVOICE CARD (کارت پیش‌فاکتور شفاف تسلادیسون) -->
+      <article id="officialInvoiceCard" class="bg-white rounded-3xl border-2 border-navy/20 shadow-lg overflow-hidden mb-8">
+
+        <!-- Official Invoice Header (Clean White Background + Exact Unstretched TD Logo) -->
+        <div class="bg-white px-5 sm:px-8 py-5 border-b-2 border-navy flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="td-invoice-logo-box">
+              <img
+                src="logo.png"
+                alt="لوگوی تسلادیسون"
+                class="td-logo-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg viewBox="140 230 720 555" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" class="td-logo-svg" style="height:100%;width:auto;display:none;" aria-label="لوگوی تسلادیسون">
+                <path fill="#234671" d="M 173 262 H 609 V 372 H 446 V 752 L 337 670 V 372 H 283 V 453 L 173 372 Z"/>
+                <path fill="#F59B0B" d="M 663 262 H 718 A 109 109 0 0 1 827 372 V 616 L 644 752 H 500 V 453 L 609 535 V 643 L 718 561 V 372 H 663 Z"/>
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <h3 class="text-lg sm:text-xl font-extrabold text-navy leading-tight">پیش‌فاکتور هوشمند تسلادیسون</h3>
+              <p class="text-xs font-bold text-orange-dark mt-0.5">تسلادیسون، آخرین مرحله امنیت.</p>
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 text-xs text-metallic bg-softbg sm:bg-transparent px-3.5 py-2 sm:p-0 rounded-xl border sm:border-0 border-slate-200">
+            <div>تاریخ صدور: <strong id="invDate" class="text-navy font-extrabold">—</strong></div>
+            <div>کد استعلام: <strong id="invCode" class="text-navy font-extrabold font-mono" dir="ltr">TD-0000</strong></div>
+          </div>
+        </div>
+
+        <!-- Invoice Body -->
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Selected Service & Package Summary Banner -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-softbg border border-slate-200">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="invServiceBadge" class="px-2.5 py-0.5 rounded-lg bg-navy text-white text-xs font-bold">دزدگیر اماکن</span>
+                <span id="invTierBadge" class="px-2.5 py-0.5 rounded-lg bg-orange text-navy text-xs font-extrabold">پیشنهادی تسلادیسون</span>
+              </div>
+              <p id="invTierDesc" class="text-xs sm:text-sm text-metallic pt-1"></p>
+            </div>
+
+            <div class="md:text-left shrink-0">
+              <div class="text-[11px] font-bold text-metallic">برآورد نهایی کل (±۵٪ نوسان بازار):</div>
+              <div id="invTotalRange" class="text-xl sm:text-2xl font-extrabold text-navy mt-0.5">
+                —
+              </div>
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown Table -->
           <div>
-            <h2 class="text-base sm:text-xl font-extrabold text-navy">پیش‌فاکتور شفاف و برآورد تقریبی امروز</h2>
-            <p class="text-xs text-metallic mt-0.5">بازه ±۵٪ به دلیل نوسان لحظه‌ای بازار تجهیزات الکترونیک</p>
-          </div>
-        </div>
-
-        <!-- Copy Summary Button -->
-        <button
-          type="button"
-          onclick="copyQuoteSummary()"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-navy hover:text-white text-navy border-2 border-navy text-xs sm:text-sm font-extrabold transition-all active:scale-95 shadow-sm"
-        >
-          <svg class="w-4 h-4 text-orange" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-          </svg>
-          <span id="copyBtnLabel">کپی خلاصه پیش‌فاکتور</span>
-        </button>
-      </div>
-
-      <!-- Cards Container -->
-      <div id="resultsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Invoice Footer with Official Slogan -->
-      <div class="bg-white rounded-2xl px-5 py-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 mb-8">
-        <div class="flex items-center gap-2 text-sm font-extrabold text-navy">
-          <span class="w-2.5 h-2.5 rounded-full bg-orange"></span>
-          <span>تسلادیسون، آخرین مرحله امنیت.</span>
-        </div>
-        <div class="text-xs text-metallic">
-          اجرای تمیز و مهندسی بدون هزینه‌های پنهان — پوشش استان تهران و البرز
-        </div>
-      </div>
-
-      <!-- STEP 4: LEAD CAPTURE (NO REGISTRATION, NO SMS CODE) -->
-      <div id="leadCard" class="bg-navy rounded-3xl p-6 sm:p-8 text-white shadow-lg">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-orange text-xs font-bold">
-              <span>بدون ثبت‌نام و بدون نیاز به کد تایید پیامکی</span>
+            <h4 class="text-sm font-extrabold text-navy mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-orange"></span>
+              <span>ریز اقلام تجهیزات، اجرت نصب و لوازم مصرفی</span>
+            </h4>
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+              <table class="w-full text-right text-xs sm:text-sm">
+                <thead class="bg-navy text-white font-bold">
+                  <tr>
+                    <th class="py-3 px-4 w-12 text-center">#</th>
+                    <th class="py-3 px-4">شرح قطعه یا خدمت</th>
+                    <th class="py-3 px-4 w-28 text-center">مقدار</th>
+                    <th class="py-3 px-4 w-36 text-left">مبلغ تقریبی (تومان)</th>
+                  </tr>
+                </thead>
+                <tbody id="invItemsBody" class="divide-y divide-slate-100 bg-white">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">
-              برای دریافت قیمت قطعی امروز، مشاوره رایگان یا هماهنگی بازدید شماره خود را وارد کنید
-            </h3>
-            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              اطلاعات همین پیش‌فاکتور به صورت مستقیم در سیستم تسلادیسون ثبت می‌شود تا کارشناسان فنی ما دقیقاً بر اساس انتخاب شما تماس بگیرند.
+          </div>
+
+          <!-- Financial Totals Summary Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl bg-softbg border border-slate-200 flex items-center justify-between md:flex-col md:items-start gap-1">
+              <span class="text-xs text-metallic font-medium">جمع تجهیزات و متریال</span>
+              <span id="invSumEquip" class="text-sm sm:text-base font-extrabold text-navy">—</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-softbg border border-slate-200 flex items-center justify-between md:flex-col md:items-start gap-1">
+              <span class="text-xs text-metallic font-medium">جمع اجرت نصب و راه‌اندازی</span>
+              <span id="invSumLabor" class="text-sm sm:text-base font-extrabold text-navy">—</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-softbg border border-slate-200 flex items-center justify-between md:flex-col md:items-start gap-1">
+              <span id="invSumConsLabel" class="text-xs text-metallic font-medium">سرشکن لوازم مصرفی ریز (۴٪)</span>
+              <span id="invSumCons" class="text-sm sm:text-base font-extrabold text-navy">—</span>
+            </div>
+          </div>
+
+          <!-- Transparent Technical Notes -->
+          <div class="p-4 rounded-2xl bg-navy/[0.04] border-r-4 border-orange space-y-1.5 text-xs text-navy leading-relaxed">
+            <div class="font-extrabold">توضیحات فنی و شفافیت اجرا:</div>
+            <p id="invExecNote"></p>
+            <p class="text-metallic">
+              • مبالغ فوق برآورد تقریبی بر اساس نرخ روز بازار بوده و پس از تایید نهایی مسیر کابل‌کشی و برند قطعات قطعی می‌گردد.
             </p>
-            <div id="selectedTierBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-orange">
-              بسته انتخابی: پیشنهادی تسلادیسون (استاندارد)
-            </div>
+            <p class="text-metallic">
+              • اقلام مصرفی ریز شامل چسب برق، پیچ و رولپلاک، بست کمربندی، الکترود، صفحه برش و ایاب‌وذهاب به صورت شفاف در ردیف مجزا لحاظ شده است.
+            </p>
           </div>
 
-          <div class="lg:col-span-6">
-            <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="bg-white rounded-2xl p-5 text-navy space-y-4 shadow-md">
-              <div>
-                <label for="leadName" class="block text-xs font-bold text-navy mb-1.5">نام و نام خانوادگی (اختیاری)</label>
-                <input
-                  id="leadName"
-                  type="text"
-                  placeholder="مثلاً: علی رضایی"
-                  class="w-full px-4 py-3 rounded-xl bg-softbg border border-slate-300 text-sm text-navy focus:outline-none focus:border-navy focus:bg-white transition-colors"
-                />
-              </div>
-
-              <div>
-                <label for="leadPhone" class="block text-xs font-bold text-navy mb-1.5">شماره موبایل (الزامی)</label>
-                <input
-                  id="leadPhone"
-                  type="tel"
-                  inputmode="numeric"
-                  dir="ltr"
-                  placeholder="09123456789"
-                  required
-                  class="w-full px-4 py-3 rounded-xl bg-softbg border border-slate-300 text-sm font-bold text-navy text-right focus:outline-none focus:border-navy focus:bg-white transition-colors"
-                />
-                <p id="leadPhoneError" class="hidden text-xs text-red-600 font-bold mt-1.5">
-                  لطفاً شماره موبایل معتبر ۱۱ رقمی (شروع با 09) وارد کنید.
-                </p>
-              </div>
-
-              <!-- STRICT TURQUOISE GREEN CONFIRM BUTTON -->
+          <!-- Action Buttons (Copy & Print/PDF) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
               <button
-                type="submit"
-                id="leadSubmitBtn"
-                class="w-full py-3.5 px-6 rounded-xl bg-tealcta hover:bg-tealcta-dark text-white font-extrabold text-sm sm:text-base shadow-md shadow-tealcta/25 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-75"
+                type="button"
+                onclick="copyQuoteSummary()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-bold transition-all active:scale-95"
               >
-                <svg id="leadSpinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                <svg class="w-4 h-4 text-orange" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                 </svg>
-                <svg id="leadCheckIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span id="leadBtnText">ثبت درخواست تماس</span>
+                <span id="copyBtnLabel">کپی خلاصه پیش‌فاکتور</span>
               </button>
 
-              <!-- Confirmation Card (Neutral Navy/Orange, NO green background) -->
-              <div id="leadSuccessBox" class="hidden p-4 rounded-xl bg-softbg border-r-4 border-navy text-navy space-y-1">
-                <div class="font-extrabold text-sm flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-orange"></span>
-                  <span>درخواست شما با موفقیت در سیستم تسلادیسون ثبت شد!</span>
+              <button
+                type="button"
+                onclick="printInvoice()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-softbg text-navy border-2 border-navy text-xs sm:text-sm font-extrabold transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4 text-orange-dark" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>چاپ / ذخیره PDF پیش‌فاکتور</span>
+              </button>
+            </div>
+
+            <span class="text-xs font-bold text-metallic hidden md:inline">پوشش خدمات تخصصی: تهران و البرز</span>
+          </div>
+
+          <!-- Embedded Callback Request Box (Inside Pre-Invoice, Hidden on Print) -->
+          <div id="leadSectionWrapper" class="mt-6 pt-6 border-t border-slate-200 no-print">
+            <div class="bg-navy rounded-2xl p-5 sm:p-7 text-white">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-6 space-y-2.5">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-orange text-xs font-bold">
+                    <span>بدون ثبت‌نام و بدون نیاز به کد تایید پیامکی</span>
+                  </div>
+                  <h4 class="text-lg sm:text-xl font-extrabold leading-snug">
+                    دریافت قیمت قطعی امروز، مشاوره رایگان یا هماهنگی بازدید
+                  </h4>
+                  <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                    شماره موبایل خود را وارد کنید تا همین پیش‌فاکتور به همراه جزئیات برای کارشناسان تسلادیسون ثبت شود و در کوتاه‌ترین زمان با شما تماس بگیریم.
+                  </p>
                 </div>
-                <p id="leadSuccessMsg" class="text-xs text-metallic leading-relaxed">
-                  شماره تماس و خلاصه پیش‌فاکتور شما ثبت شد. کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.
-                </p>
+
+                <div class="lg:col-span-6">
+                  <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="bg-white rounded-2xl p-4 sm:p-5 text-navy space-y-3.5 shadow-md">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="leadName" class="block text-xs font-bold text-navy mb-1">نام (اختیاری)</label>
+                        <input
+                          id="leadName"
+                          type="text"
+                          placeholder="مثلاً: علی رضایی"
+                          class="w-full px-3.5 py-2.5 rounded-xl bg-softbg border border-slate-300 text-sm text-navy focus:outline-none focus:border-navy focus:bg-white transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label for="leadPhone" class="block text-xs font-bold text-navy mb-1">شماره موبایل (الزامی)</label>
+                        <input
+                          id="leadPhone"
+                          type="tel"
+                          inputmode="numeric"
+                          dir="ltr"
+                          placeholder="09123456789"
+                          required
+                          class="w-full px-3.5 py-2.5 rounded-xl bg-softbg border border-slate-300 text-sm font-bold text-navy text-right focus:outline-none focus:border-navy focus:bg-white transition-colors"
+                        />
+                      </div>
+                    </div>
+
+                    <p id="leadPhoneError" class="hidden text-xs text-red-600 font-bold">
+                      لطفاً شماره موبایل معتبر ۱۱ رقمی (شروع با 09) وارد کنید.
+                    </p>
+
+                    <!-- STRICT TURQUOISE GREEN (#2EC4B6) SUBMIT BUTTON -->
+                    <button
+                      type="submit"
+                      id="leadSubmitBtn"
+                      class="w-full py-3 px-6 rounded-xl bg-tealcta hover:bg-tealcta-dark text-white font-extrabold text-sm sm:text-base shadow-md shadow-tealcta/25 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-75"
+                    >
+                      <svg id="leadSpinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                      </svg>
+                      <svg id="leadCheckIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span id="leadBtnText">ثبت درخواست تماس</span>
+                    </button>
+
+                    <!-- Neutral Navy/Orange Confirmation Box (No green background) -->
+                    <div id="leadSuccessBox" class="hidden p-3.5 rounded-xl bg-softbg border-r-4 border-navy text-navy space-y-1">
+                      <div class="font-extrabold text-xs sm:text-sm flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-orange"></span>
+                        <span>درخواست شما با موفقیت ثبت شد!</span>
+                      </div>
+                      <p id="leadSuccessMsg" class="text-xs text-metallic leading-relaxed"></p>
+                    </div>
+                  </form>
+                </div>
               </div>
-            </form>
+            </div>
           </div>
         </div>
-      </div>
+
+        <!-- Invoice Print Footer -->
+        <div class="bg-softbg border-t border-slate-200 px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-metallic">
+          <div class="font-extrabold text-navy">تسلادیسون، آخرین مرحله امنیت.</div>
+          <div>پلتفرم آنلاین خدمات فنی، مهندسی و امنیتی — TeslaDison</div>
+        </div>
+      </article>
+
     </section>
 
   </main>
 
   <!-- ==================== GLOBAL FOOTER ==================== -->
-  <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
+  <footer class="bg-white border-t border-slate-200 py-5 mt-auto no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-metallic">
-      <div class="font-extrabold text-navy">
-        تسلادیسون، آخرین مرحله امنیت.
-      </div>
-      <div>
-        پلتفرم آنلاین استعلام قیمت و خدمات فنی مهندسی
-      </div>
+      <div class="font-extrabold text-navy">تسلادیسون، آخرین مرحله امنیت.</div>
+      <div>پلتفرم آنلاین استعلام قیمت و خدمات فنی مهندسی ساختمان</div>
     </div>
   </footer>
 
-  <!-- ==================== TOAST MESSAGE ==================== -->
-  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy text-white text-xs sm:text-sm font-bold shadow-xl border border-orange/40 flex items-center gap-2.5 animate-fade-in">
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy text-white text-xs sm:text-sm font-bold shadow-xl border border-orange/40 flex items-center gap-2.5 animate-fade-in no-print">
     <span class="w-2.5 h-2.5 rounded-full bg-orange shrink-0"></span>
     <span id="toastText">انجام شد</span>
   </div>
 
-  <!-- ==================== SETTINGS & SYNC MODAL ==================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+  <!-- ==================== SETTINGS MODAL (3 TABS) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 no-print">
     <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
       <!-- Modal Header -->
       <div class="bg-navy text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold">تنظیمات و همگام‌سازی تسلادیسون</h3>
-          <p class="text-xs text-slate-300 mt-0.5">مدیریت اتصال گوگل شیت، مشاهده قیمت‌های روز و مشتریان این نشست</p>
+          <h3 class="text-base sm:text-lg font-extrabold">پنل تنظیمات و اتصال تسلادیسون</h3>
+          <p class="text-xs text-slate-300 mt-0.5">مدیریت اتصال گوگل شیت، مشاهده و تست ۳۷ قیمت قطعات و ۱۴ تنظیم سود و اجرت</p>
         </div>
         <button type="button" onclick="closeSettingsModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="بستن">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -776,14 +1004,13 @@
       <!-- Modal Tabs -->
       <div class="bg-softbg border-b border-slate-200 px-5 sm:px-7 pt-3 flex gap-2 overflow-x-auto">
         <button type="button" id="mTabBtn-sheets" onclick="switchModalTab('sheets')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
-          اتصال گوگل شیت
+          اتصال به گوگل شیت
         </button>
         <button type="button" id="mTabBtn-prices" onclick="switchModalTab('prices')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
-          مشاهده قیمت‌ها و سود
+          لیست قیمت قطعات (۳۷ مورد)
         </button>
-        <button type="button" id="mTabBtn-leads" onclick="switchModalTab('leads')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap">
-          <span>مشتریان این نشست</span>
-          <span id="sessionLeadsCount" class="px-2 py-0.5 rounded-full bg-orange text-navy text-[11px] font-extrabold">۰</span>
+        <button type="button" id="mTabBtn-settings" onclick="switchModalTab('settings')" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-colors whitespace-nowrap">
+          تنظیمات سود و اجرت (۱۴ مورد)
         </button>
       </div>
 
@@ -794,7 +1021,7 @@
         <div id="mPanel-sheets" class="space-y-5">
           <div class="p-4 rounded-2xl bg-softbg border border-slate-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-sm font-extrabold text-navy">وضعیت اتصال زنده:</span>
+              <span class="text-sm font-extrabold text-navy">وضعیت اتصال:</span>
               <span id="modalConnBadge" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-navy">در حال بررسی...</span>
             </div>
             <div class="text-xs text-metallic">
@@ -803,7 +1030,7 @@
           </div>
 
           <div class="space-y-2">
-            <label for="sheetUrlField" class="block text-sm font-bold text-navy">آدرس وب‌اپ گوگل شیت (Web App URL):</label>
+            <label for="sheetUrlField" class="block text-sm font-bold text-navy">آدرس وب‌اپ گوگل شیت (Apps Script URL):</label>
             <input
               id="sheetUrlField"
               type="url"
@@ -827,7 +1054,7 @@
               <span id="refreshSheetLabel">دریافت مجدد قیمت‌ها از گوگل شیت</span>
             </button>
 
-            <!-- STRICT TURQUOISE GREEN CONFIRM BUTTON -->
+            <!-- STRICT TURQUOISE GREEN (#2EC4B6) SAVE BUTTON -->
             <button
               type="button"
               onclick="saveSheetUrlSetting()"
@@ -838,46 +1065,25 @@
           </div>
         </div>
 
-        <!-- TAB 2: VIEW / TEST PRICES & PROFIT -->
+        <!-- TAB 2: ALL 37 PIECE PRICES -->
         <div id="mPanel-prices" class="hidden space-y-5">
           <div class="p-3.5 rounded-xl bg-navy/[0.04] border border-navy/15 text-xs text-navy leading-relaxed">
-            <strong>توجه:</strong> تغییرات این بخش فقط به صورت موقت روی همین مرورگر (برای تست) ذخیره می‌شوند. برای تغییر دائمی قیمت‌ها برای همه مشتریان، اعداد را مستقیماً در فایل <strong>گوگل شیت تسلادیسون</strong> ویرایش کنید.
+            <strong>راهنما:</strong> ویرایش قیمت‌ها در این بخش به‌صورت موقت برای تست محاسبات روی همین مرورگر اعمال می‌شود. برای تغییر دائمی قیمت‌ها برای همه مشتریان، اعداد را در برگه <strong>Prices</strong> فایل گوگل شیت تغییر دهید.
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl border border-slate-200 space-y-2">
-              <div class="flex justify-between items-center">
-                <label for="inp-profit_percent" class="text-xs font-bold text-navy">درصد سود روی تجهیزات:</label>
-                <span id="lbl-profit_percent" class="px-2.5 py-0.5 rounded-lg bg-orange/25 text-navy text-xs font-extrabold">۱۵٪</span>
-              </div>
-              <input id="inp-profit_percent" type="range" min="5" max="30" step="1" oninput="updateModalSliders()" class="w-full" />
-            </div>
-
-            <div class="p-4 rounded-2xl border border-slate-200 space-y-2">
-              <div class="flex justify-between items-center">
-                <label for="inp-consumables_percent" class="text-xs font-bold text-navy">ضریب اقلام مصرفی ریز و استهلاک:</label>
-                <span id="lbl-consumables_percent" class="px-2.5 py-0.5 rounded-lg bg-orange/25 text-navy text-xs font-extrabold">۴٪</span>
-              </div>
-              <input id="inp-consumables_percent" type="range" min="0" max="10" step="1" oninput="updateModalSliders()" class="w-full" />
-            </div>
+          <div id="allPricesContainer" class="space-y-6">
+            <!-- Populated dynamically with all 37 keys -->
           </div>
 
-          <div>
-            <h4 class="text-sm font-extrabold text-navy border-b border-slate-200 pb-2 mb-3">قیمت کالاهای کلیدی (تومان):</h4>
-            <div id="keyPricesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-white py-3">
             <button
               type="button"
-              onclick="fetchLiveSheetData(false)"
+              onclick="refreshSheetFromModal()"
               class="px-4 py-2.5 rounded-xl bg-softbg hover:bg-slate-200 text-navy text-xs font-bold transition-colors"
             >
               بازخوانی مجدد از گوگل شیت
             </button>
-            <!-- STRICT TURQUOISE GREEN CONFIRM BUTTON -->
+            <!-- STRICT TURQUOISE GREEN (#2EC4B6) SAVE BUTTON -->
             <button
               type="button"
               onclick="saveLocalTestPrices()"
@@ -888,39 +1094,32 @@
           </div>
         </div>
 
-        <!-- TAB 3: SESSION LEADS & CSV EXPORT -->
-        <div id="mPanel-leads" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-metallic">
-              شماره‌های ثبت‌شده در این نشست (تمام موارد به صورت خودکار به برگه Leads در گوگل شیت ارسال می‌شوند):
-            </p>
-            <button
-              type="button"
-              onclick="downloadSessionLeadsCSV()"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-bold transition-all active:scale-95"
-            >
-              <svg class="w-4 h-4 text-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>دانلود اکسل (CSV)</span>
-            </button>
+        <!-- TAB 3: ALL 14 PROFIT & WAGE SETTINGS -->
+        <div id="mPanel-settings" class="hidden space-y-5">
+          <div class="p-3.5 rounded-xl bg-navy/[0.04] border border-navy/15 text-xs text-navy leading-relaxed">
+            <strong>راهنما:</strong> مقادیر درصد سود، ضریب لوازم مصرفی و اجرت‌های نصب (مطابق با برگه <strong>Settings</strong> گوگل شیت) را می‌توانید برای تست تغییر دهید و ذخیره کنید.
           </div>
 
-          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-            <table class="w-full text-right text-xs sm:text-sm">
-              <thead class="bg-softbg text-navy font-extrabold border-b border-slate-200">
-                <tr>
-                  <th class="p-3">ساعت</th>
-                  <th class="p-3">نام</th>
-                  <th class="p-3">شماره تماس</th>
-                  <th class="p-3">خدمت و بسته</th>
-                  <th class="p-3">برآورد قیمت</th>
-                </tr>
-              </thead>
-              <tbody id="sessionLeadsBody" class="divide-y divide-slate-100 bg-white">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
+          <div id="allSettingsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically with all 14 keys -->
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-white py-3">
+            <button
+              type="button"
+              onclick="refreshSheetFromModal()"
+              class="px-4 py-2.5 rounded-xl bg-softbg hover:bg-slate-200 text-navy text-xs font-bold transition-colors"
+            >
+              بازخوانی مجدد از گوگل شیت
+            </button>
+            <!-- STRICT TURQUOISE GREEN (#2EC4B6) SAVE BUTTON -->
+            <button
+              type="button"
+              onclick="saveLocalTestSettings()"
+              class="px-6 py-3 rounded-xl bg-tealcta hover:bg-tealcta-dark text-white text-sm font-extrabold shadow-md shadow-tealcta/20 transition-all active:scale-95"
+            >
+              ذخیره تنظیمات
+            </button>
           </div>
         </div>
 
@@ -931,13 +1130,12 @@
   <!-- ==================== APPLICATION ENGINE ==================== -->
   <script>
     // =========================================================================
-    // 1. LIVE GOOGLE APPS SCRIPT WEB APP URL (HARDCODED FOR TESLADISON)
+    // 1. LIVE GOOGLE SHEETS WEB APP URL & COMPLETE DATA SCHEMA
     // =========================================================================
     const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyIesW-kkrlRkBm7OKNbYmR2U5XYv-8x2tzmjZYd1wvGy55LzbxqLQGjVSaG--uhT_H/exec';
+    const STORAGE_URL_KEY = 'tesladison_live_sheet_url_v2';
 
-    const STORAGE_URL_KEY = 'tesladison_live_sheet_url_v1';
-
-    // Exact 37 Price Keys matching Google Sheet "Prices" tab
+    // Exact 37 Price Keys matching Google Sheet "Prices"
     const DEFAULT_PRICES = {
       alarm_eco: 4500000,
       alarm_std: 7800000,
@@ -980,7 +1178,7 @@
       lock_cisa: 6500000,
     };
 
-    // Exact 14 Setting Keys matching Google Sheet "Settings" tab
+    // Exact 14 Setting Keys matching Google Sheet "Settings"
     const DEFAULT_SETTINGS = {
       profit_percent: 15,
       consumables_percent: 4,
@@ -998,40 +1196,100 @@
       wage_lock: 1000000,
     };
 
-    const KEY_PRICE_FIELDS = [
-      { key: 'alarm_eco', label: 'پک دزدگیر اقتصادی (نکس)' },
-      { key: 'alarm_std', label: 'پک دزدگیر استاندارد' },
-      { key: 'alarm_pro', label: 'پک دزدگیر حرفه‌ای (پارادوکس)' },
-      { key: 'cam_ahd_eco', label: 'دوربین AHD اقتصادی' },
-      { key: 'cam_ahd_std', label: 'دوربین AHD استاندارد' },
-      { key: 'cam_ip_std', label: 'دوربین IP استاندارد' },
-      { key: 'jack_eco', label: 'پک جک دولنگه اقتصادی' },
-      { key: 'jack_std', label: 'پک جک دولنگه استاندارد' },
-      { key: 'jack_pro', label: 'پک جک دولنگه حرفه‌ای' },
+    const PRICE_GROUPS = [
+      {
+        title: 'دزدگیر اماکن (۱۰ مورد)',
+        items: [
+          { key: 'alarm_eco', label: 'پک پایه دزدگیر اقتصادی (نکس)' },
+          { key: 'alarm_std', label: 'پک پایه دزدگیر استاندارد' },
+          { key: 'alarm_pro', label: 'پک پایه دزدگیر حرفه‌ای (پارادوکس)' },
+          { key: 'alarm_pir_in', label: 'چشمی حرکتی داخلی اضافه' },
+          { key: 'alarm_pir_out', label: 'چشمی وزنی محیط باز' },
+          { key: 'alarm_shock', label: 'سنسور ضربه‌ای' },
+          { key: 'alarm_magnet', label: 'سنسور مگنت درب و پنجره' },
+          { key: 'alarm_speaker', label: 'بلندگو و کاور اضافه' },
+          { key: 'alarm_wire_m', label: 'سیم تلفن (هر متر)' },
+          { key: 'alarm_duct_m', label: 'داکت (هر متر)' },
+        ],
+      },
+      {
+        title: 'دوربین مداربسته و تجهیزات ضبط (۲۰ مورد)',
+        items: [
+          { key: 'cam_ahd_eco', label: 'دوربین AHD اقتصادی' },
+          { key: 'cam_ahd_std', label: 'دوربین AHD استاندارد' },
+          { key: 'cam_ahd_pro', label: 'دوربین AHD حرفه‌ای' },
+          { key: 'cam_ip_eco', label: 'دوربین IP اقتصادی' },
+          { key: 'cam_ip_std', label: 'دوربین IP استاندارد (PoE)' },
+          { key: 'cam_ip_pro', label: 'دوربین IP حرفه‌ای (4K/WDR)' },
+          { key: 'dvr_4', label: 'دستگاه DVR چهار کانال' },
+          { key: 'dvr_8', label: 'دستگاه DVR هشت کانال' },
+          { key: 'dvr_16', label: 'دستگاه DVR شانزده کانال' },
+          { key: 'nvr_4', label: 'دستگاه NVR چهار کانال' },
+          { key: 'nvr_8', label: 'دستگاه NVR هشت کانال' },
+          { key: 'nvr_16', label: 'دستگاه NVR شانزده کانال' },
+          { key: 'hdd_1tb', label: 'هارد وسترن بنفش ۱ ترابایت' },
+          { key: 'hdd_2tb', label: 'هارد وسترن بنفش ۲ ترابایت' },
+          { key: 'hdd_4tb', label: 'هارد وسترن بنفش ۴ ترابایت' },
+          { key: 'cam_power_poe', label: 'پاور مرکزی یا سوییچ PoE' },
+          { key: 'cam_cable_m', label: 'کابل ترکیبی یا شبکه (هر متر)' },
+          { key: 'cam_box_misc', label: 'کم‌باکس و فیش (به ازای هر دوربین)' },
+          { key: 'cam_rack', label: 'رک فلزی کوچک' },
+          { key: 'cam_modem', label: 'مودم 4G سیم‌کارتی آنلاک' },
+        ],
+      },
+      {
+        title: 'جک پارکینگ و قفل برقی (۷ مورد)',
+        items: [
+          { key: 'jack_eco', label: 'پک جک دولنگه اقتصادی' },
+          { key: 'jack_std', label: 'پک جک دولنگه استاندارد' },
+          { key: 'jack_pro', label: 'پک جک دولنگه حرفه‌ای (ایتالیایی)' },
+          { key: 'jack_single_ratio', label: 'ضریب جک تک‌لنگه (درصد)' },
+          { key: 'lock_kavian', label: 'قفل برقی کاویان' },
+          { key: 'lock_utab', label: 'قفل برقی یوتاب' },
+          { key: 'lock_cisa', label: 'قفل برقی سینا ایتالیا' },
+        ],
+      },
+    ];
+
+    const SETTING_META = [
+      { key: 'profit_percent', label: 'درصد سود روی تجهیزات (%)', step: 1 },
+      { key: 'consumables_percent', label: 'ضریب لوازم مصرفی ریز و استهلاک (%)', step: 1 },
+      { key: 'wage_alarm_base', label: 'اجرت نصب پایه دزدگیر (تومان)', step: 100000 },
+      { key: 'wage_alarm_pir', label: 'اجرت هر چشمی یا سنسور اضافه (تومان)', step: 50000 },
+      { key: 'wage_alarm_speaker', label: 'اجرت هر بلندگوی اضافه (تومان)', step: 50000 },
+      { key: 'wage_wire_m', label: 'اجرت سیم‌کشی / کابل‌کشی هر متر (تومان)', step: 5000 },
+      { key: 'wage_duct_m', label: 'اجرت داکت‌کشی هر متر (تومان)', step: 5000 },
+      { key: 'wage_cam_unit', label: 'اجرت نصب هر عدد دوربین (تومان)', step: 50000 },
+      { key: 'wage_dvr_base', label: 'اجرت نصب و راه‌اندازی DVR/NVR (تومان)', step: 100000 },
+      { key: 'wage_rack', label: 'اجرت نصب رک (تومان)', step: 50000 },
+      { key: 'wage_jack_only', label: 'اجرت نصب جک - فقط نصب (تومان)', step: 250000 },
+      { key: 'wage_jack_with_buy', label: 'اجرت نصب جک - با خرید پک (تومان)', step: 250000 },
+      { key: 'jack_infra_cost', label: 'هزینه لوازم زیرسازی جک (تومان)', step: 250000 },
+      { key: 'wage_lock', label: 'اجرت نصب قفل برقی (تومان)', step: 100000 },
     ];
 
     let prices = { ...DEFAULT_PRICES };
     let settings = { ...DEFAULT_SETTINGS };
-    let sessionLeads = [];
     let isConnected = false;
     let lastSyncText = 'هنوز انجام نشده';
 
     let activeService = 'alarm';
     let lastQuotes = null;
     let selectedQuote = null;
+    let currentEstimateCode = '';
     let toastTimer = null;
 
     // Form State
     const state = {
       alarm: {
-        env: 'home',
         pirIn: 1,
         pirOut: 0,
         shock: 1,
         magnet: 1,
         speakers: 0,
         wire: 25,
-        duct: false,
+        hiddenRoute: true,
+        ductMeters: 0,
       },
       cctv: {
         tech: 'ahd',
@@ -1084,6 +1342,18 @@
       return toFa(rounded.toLocaleString('en-US'));
     }
 
+    function getPersianDateOnly() {
+      try {
+        return new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        }).format(new Date());
+      } catch (e) {
+        return 'امروز';
+      }
+    }
+
     function getNowFa() {
       try {
         const now = new Date();
@@ -1095,6 +1365,12 @@
       }
     }
 
+    function generateEstimateCode() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const prefix = activeService === 'alarm' ? 'AL' : activeService === 'cctv' ? 'CC' : 'JK';
+      return `TD-${prefix}-${rand}`;
+    }
+
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       document.getElementById('toastText').textContent = msg;
@@ -1104,7 +1380,7 @@
     }
 
     // =========================================================================
-    // 3. LIVE GOOGLE SHEETS FETCH (GET) & SYNC STATUS
+    // 3. LIVE GOOGLE SHEETS CONNECTION (GET)
     // =========================================================================
     function setSyncStatusUI(status, timeStr) {
       const dot = document.getElementById('syncPillDot');
@@ -1126,14 +1402,14 @@
         mDot.className = 'w-2 h-2 rounded-full bg-orange';
         txt.textContent = 'متصل به لیست قیمت روز';
         mTxt.textContent = 'متصل به لیست قیمت روز';
-        modalBadge.textContent = 'متصل به لیست قیمت روز (زنده)';
+        modalBadge.textContent = 'متصل به لیست قیمت روز';
       } else {
         isConnected = false;
         dot.className = 'w-2 h-2 rounded-full bg-slate-400';
         mDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        txt.textContent = 'قیمت پیش‌فرض (تلاش مجدد)';
-        mTxt.textContent = 'استفاده از قیمت پیش‌فرض';
-        modalBadge.textContent = 'عدم اتصال — استفاده از قیمت‌های پیش‌فرض';
+        txt.textContent = 'حالت آفلاین / پیش‌فرض';
+        mTxt.textContent = 'حالت آفلاین / پیش‌فرض';
+        modalBadge.textContent = 'حالت آفلاین / پیش‌فرض';
       }
       modalTime.textContent = lastSyncText;
     }
@@ -1187,14 +1463,14 @@
       } catch (err) {
         setSyncStatusUI('fallback');
         if (!silent) {
-          showToast('ارتباط با گوگل شیت برقرار نشد؛ از قیمت‌های پیش‌فرض استفاده می‌شود.');
+          showToast('ارتباط با گوگل شیت برقرار نشد؛ حالت آفلاین / پیش‌فرض فعال است.');
         }
         return { ok: false, count: 0 };
       }
     }
 
     // =========================================================================
-    // 4. FORM INTERACTIONS & UI SYNC
+    // 4. FORM INTERACTIONS
     // =========================================================================
     function resetToHome(e) {
       if (e) e.preventDefault();
@@ -1251,6 +1527,14 @@
     // --- Alarm ---
     function setAlarm(field, val) {
       state.alarm[field] = val;
+      if (field === 'wire' && !state.alarm.hiddenRoute && state.alarm.ductMeters === 0) {
+        state.alarm.ductMeters = Math.round(val * 0.6 / 5) * 5;
+      }
+      syncAlarmUI();
+    }
+    function setAlarmHiddenRoute(isHidden) {
+      state.alarm.hiddenRoute = isHidden;
+      state.alarm.ductMeters = isHidden ? 0 : Math.max(10, Math.round((state.alarm.wire * 0.7) / 5) * 5);
       syncAlarmUI();
     }
     function stepAlarm(field, delta, min, max) {
@@ -1259,8 +1543,7 @@
     }
     function syncAlarmUI() {
       const a = state.alarm;
-      document.querySelectorAll('.alarm-env-btn').forEach((b) => styleOptionBtn(b, b.dataset.alarmEnv === a.env));
-      document.querySelectorAll('.alarm-duct-btn').forEach((b) => styleOptionBtn(b, String(a.duct) === b.dataset.alarmDuct));
+      document.querySelectorAll('.alarm-hidden-btn').forEach((b) => styleOptionBtn(b, String(a.hiddenRoute) === b.dataset.alarmHidden));
 
       document.getElementById('val-alarm-pirIn').textContent = toFa(a.pirIn);
       document.getElementById('val-alarm-pirOut').textContent = toFa(a.pirOut);
@@ -1269,6 +1552,8 @@
       document.getElementById('val-alarm-speakers').textContent = toFa(a.speakers);
       document.getElementById('val-alarm-wire').textContent = toFa(a.wire);
       document.getElementById('alarmWireSlider').value = a.wire;
+      document.getElementById('val-alarm-ductMeters').textContent = toFa(a.ductMeters);
+      document.getElementById('alarmDuctSlider').value = a.ductMeters;
 
       if (activeService === 'alarm') {
         const totalSensors = 1 + a.pirIn + a.pirOut + a.shock + a.magnet;
@@ -1357,7 +1642,7 @@
     }
 
     // =========================================================================
-    // 5. ENGINEERING PRICING ENGINE (EXACT 37 PRICES + 14 SETTINGS)
+    // 5. ENGINEERING PRICING ENGINE (ITEMIZED BREAKDOWN FOR INVOICE)
     // =========================================================================
     function computeAlarmQuotes() {
       const a = state.alarm;
@@ -1368,14 +1653,14 @@
         {
           id: 'eco',
           title: 'بسته اقتصادی',
-          subtitle: 'پک پایه اقتصادی (مثلاً نکس) با کارایی مطمئن و هزینه کاملاً به‌صرفه',
+          subtitle: 'پک پایه دزدگیر اقتصادی (نکس) با عملکرد مطمئن و هزینه به‌صرفه',
           packPrice: prices.alarm_eco,
           highlighted: false,
           badge: '',
         },
         {
           id: 'std',
-          title: 'پیشنهادی تسلادیسون (استاندارد)',
+          title: 'پیشنهادی تسلادیسون',
           subtitle: 'پنل سیم‌کارتی میان‌رده با اپلیکیشن فارسی، پایداری بالا و گارانتی معتبر',
           packPrice: prices.alarm_std,
           highlighted: true,
@@ -1384,7 +1669,7 @@
         {
           id: 'pro',
           title: 'بسته حرفه‌ای',
-          subtitle: 'سیستم فوق‌حرفه‌ای (مثلاً پارادوکس)، مناسب ویلا، طلافروشی و اماکن حساس',
+          subtitle: 'سیستم فوق‌حرفه‌ای (پارادوکس)، مناسب ویلا، طلافروشی و اماکن حساس',
           packPrice: prices.alarm_pro,
           highlighted: false,
           badge: '',
@@ -1392,17 +1677,64 @@
       ];
 
       return tiers.map((t) => {
-        const equipRaw =
-          t.packPrice +
-          a.pirIn * prices.alarm_pir_in +
-          a.pirOut * prices.alarm_pir_out +
-          a.shock * prices.alarm_shock +
-          a.magnet * prices.alarm_magnet +
-          a.speakers * prices.alarm_speaker +
-          a.wire * prices.alarm_wire_m +
-          (a.duct ? a.wire * prices.alarm_duct_m : 0);
+        const lineItems = [];
+        lineItems.push({
+          desc: `پک پایه دزدگیر (${t.title}) شامل پنل، ۱ چشمی، بلندگو و کاور، سیرن و باتری`,
+          qty: '۱ پک',
+          amount: t.packPrice * profitMult,
+        });
 
-        const equipmentTotal = equipRaw * profitMult;
+        if (a.pirIn > 0) {
+          lineItems.push({
+            desc: 'چشمی حرکتی داخلی اضافه',
+            qty: `${toFa(a.pirIn)} عدد`,
+            amount: a.pirIn * prices.alarm_pir_in * profitMult,
+          });
+        }
+        if (a.pirOut > 0) {
+          lineItems.push({
+            desc: 'چشمی وزنی محیط باز (ضدخطا)',
+            qty: `${toFa(a.pirOut)} عدد`,
+            amount: a.pirOut * prices.alarm_pir_out * profitMult,
+          });
+        }
+        if (a.shock > 0) {
+          lineItems.push({
+            desc: 'سنسور ضربه‌ای شیشه / دیوار',
+            qty: `${toFa(a.shock)} عدد`,
+            amount: a.shock * prices.alarm_shock * profitMult,
+          });
+        }
+        if (a.magnet > 0) {
+          lineItems.push({
+            desc: 'سنسور مگنت درب و پنجره',
+            qty: `${toFa(a.magnet)} عدد`,
+            amount: a.magnet * prices.alarm_magnet * profitMult,
+          });
+        }
+        if (a.speakers > 0) {
+          lineItems.push({
+            desc: 'بلندگو و کاور اضافه',
+            qty: `${toFa(a.speakers)} عدد`,
+            amount: a.speakers * prices.alarm_speaker * profitMult,
+          });
+        }
+
+        lineItems.push({
+          desc: 'سیم تلفن استاندارد (مس)',
+          qty: `${toFa(a.wire)} متر`,
+          amount: a.wire * prices.alarm_wire_m * profitMult,
+        });
+
+        if (a.ductMeters > 0) {
+          lineItems.push({
+            desc: 'داکت محافظ سیم روی دیوار',
+            qty: `${toFa(a.ductMeters)} متر`,
+            amount: a.ductMeters * prices.alarm_duct_m * profitMult,
+          });
+        }
+
+        const equipmentTotal = lineItems.reduce((sum, x) => sum + x.amount, 0);
 
         const extraSensors = a.pirIn + a.pirOut + a.shock + a.magnet;
         const laborTotal =
@@ -1410,12 +1742,22 @@
           extraSensors * settings.wage_alarm_pir +
           a.speakers * settings.wage_alarm_speaker +
           a.wire * settings.wage_wire_m +
-          (a.duct ? a.wire * settings.wage_duct_m : 0);
+          a.ductMeters * settings.wage_duct_m;
+
+        lineItems.push({
+          desc: 'اجرت نصب تخصصی، برنامه‌ریزی پنل، سیم‌کشی و نصب سنسورها',
+          qty: '۱ پروژه',
+          amount: laborTotal,
+        });
 
         const consumablesTotal = (equipmentTotal + laborTotal) * consRate;
-        const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
+        lineItems.push({
+          desc: `اقلام مصرفی ریز و استهلاک (${toFa(settings.consumables_percent)}٪)`,
+          qty: 'سرشکن',
+          amount: consumablesTotal,
+        });
 
-        const envLabel = a.env === 'home' ? 'منزل' : a.env === 'shop' ? 'مغازه' : 'ویلا / محیط باز';
+        const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
 
         return {
           id: t.id,
@@ -1429,15 +1771,12 @@
           equipmentTotal,
           laborTotal,
           consumablesTotal,
-          executionNote: a.duct
-            ? `شامل خرید و اجرای ${toFa(a.wire)} متر داکت روی دیوار`
-            : 'اجرای تمیز از مسیر مخفی (سقف کاذب/نور مخفی) — صرفه‌جویی در هزینه داکت',
-          items: [
-            `محیط نصب: ${envLabel} | پک پایه (دستگاه، ۱ چشمی، بلندگو و کاور، سیرن، باتری)`,
-            `سنسورهای اضافه: ${toFa(a.pirIn)} حرکتی داخلی، ${toFa(a.pirOut)} وزنی محیط باز، ${toFa(a.shock)} ضربه‌ای، ${toFa(a.magnet)} مگنت`,
-            a.speakers > 0 ? `${toFa(a.speakers)} بلندگو و کاور اضافه` : null,
-            `سیم‌کشی: ${toFa(a.wire)} متر ${a.duct ? '+ داکت‌کشی' : '(مسیر مخفی بدون داکت)'}`,
-          ].filter(Boolean),
+          lineItems,
+          executionNote:
+            a.ductMeters === 0
+              ? 'اجرای تمیز از مسیر مخفی (سقف کاذب / نور مخفی) بدون تحمیل هزینه اضافه داکت‌کشی.'
+              : `شامل خرید و اجرای ${toFa(a.ductMeters)} متر داکت استاندارد جهت حفاظت و زیبایی سیم‌کشی روی دیوار.`,
+          summaryText: `پک پایه + ${toFa(a.pirIn)} چشمی داخلی، ${toFa(a.pirOut)} وزنی، ${toFa(a.shock)} ضربه‌ای، ${toFa(a.magnet)} مگنت، ${toFa(a.speakers)} بلندگو اضافه، ${toFa(a.wire)} متر سیم، ${toFa(a.ductMeters)} متر داکت`,
         };
       });
     }
@@ -1455,7 +1794,6 @@
       const recPrice = isIp
         ? (ch === 4 ? prices.nvr_4 : ch === 8 ? prices.nvr_8 : prices.nvr_16)
         : (ch === 4 ? prices.dvr_4 : ch === 8 ? prices.dvr_8 : prices.dvr_16);
-
       const hddPrice = c.hdd === 1 ? prices.hdd_1tb : c.hdd === 2 ? prices.hdd_2tb : prices.hdd_4tb;
 
       const tiers = [
@@ -1469,8 +1807,8 @@
         },
         {
           id: 'std',
-          title: 'پیشنهادی تسلادیسون (استاندارد)',
-          subtitle: isIp ? 'دوربین IP تحت شبکه PoE با وضوح بالا و تعادل عالی قیمت' : 'دوربین AHD استاندارد با دید در شب رنگی و کیفیت عالی',
+          title: 'پیشنهادی تسلادیسون',
+          subtitle: isIp ? 'دوربین IP تحت شبکه PoE با وضوح بالا و پایداری عالی' : 'دوربین AHD استاندارد با دید در شب رنگی و کیفیت تصویر شفاف',
           camPrice: isIp ? prices.cam_ip_std : prices.cam_ahd_std,
           highlighted: true,
           badge: 'پیشنهاد تسلادیسون',
@@ -1487,17 +1825,61 @@
 
       return tiers.map((t) => {
         const powerUnits = Math.ceil(totalCams / 8);
-        const equipRaw =
-          totalCams * (t.camPrice + prices.cam_box_misc) +
-          recPrice +
-          hddPrice +
-          prices.cam_power_poe * powerUnits +
-          c.cable * prices.cam_cable_m +
-          (!c.hiddenPath ? c.cable * prices.alarm_duct_m : 0) +
-          (c.rack ? prices.cam_rack : 0) +
-          (c.modem ? prices.cam_modem : 0);
+        const recLabel = isIp ? 'NVR' : 'DVR';
+        const pwrLabel = isIp ? 'سوییچ PoE' : 'پاور مرکزی';
+        const cableLabel = isIp ? 'کابل شبکه استاندارد' : 'کابل ترکیبی استاندارد';
 
-        const equipmentTotal = equipRaw * profitMult;
+        const lineItems = [
+          {
+            desc: `دوربین مداربسته ${c.tech.toUpperCase()} (${toFa(c.dome)} دام + ${toFa(c.bullet)} بالت) — ${t.title}`,
+            qty: `${toFa(totalCams)} عدد`,
+            amount: totalCams * t.camPrice * profitMult,
+          },
+          {
+            desc: `دستگاه ضبط ${recLabel} ${toFa(ch)} کانال`,
+            qty: '۱ دستگاه',
+            amount: recPrice * profitMult,
+          },
+          {
+            desc: `هارد نظارتی وسترن بنفش ${toFa(c.hdd)} ترابایت`,
+            qty: '۱ عدد',
+            amount: hddPrice * profitMult,
+          },
+          {
+            desc: `${pwrLabel} و کم‌باکس/فیش‌های اتصال`,
+            qty: `${toFa(totalCams)} ست`,
+            amount: (prices.cam_power_poe * powerUnits + totalCams * prices.cam_box_misc) * profitMult,
+          },
+          {
+            desc: cableLabel,
+            qty: `${toFa(c.cable)} متر`,
+            amount: c.cable * prices.cam_cable_m * profitMult,
+          },
+        ];
+
+        if (!c.hiddenPath) {
+          lineItems.push({
+            desc: 'داکت محافظ کابل روی دیوار',
+            qty: `${toFa(c.cable)} متر`,
+            amount: c.cable * prices.alarm_duct_m * profitMult,
+          });
+        }
+        if (c.rack) {
+          lineItems.push({
+            desc: 'رک فلزی مرتب‌سازی دستگاه و آداپتورها',
+            qty: '۱ عدد',
+            amount: prices.cam_rack * profitMult,
+          });
+        }
+        if (c.modem) {
+          lineItems.push({
+            desc: 'مودم 4G سیم‌کارتی آنلاک (انتقال تصویر روی موبایل)',
+            qty: '۱ دستگاه',
+            amount: prices.cam_modem * profitMult,
+          });
+        }
+
+        const equipmentTotal = lineItems.reduce((sum, x) => sum + x.amount, 0);
 
         const laborTotal =
           totalCams * settings.wage_cam_unit +
@@ -1506,11 +1888,20 @@
           c.cable * settings.wage_wire_m +
           (!c.hiddenPath ? c.cable * settings.wage_duct_m : 0);
 
-        const consumablesTotal = (equipmentTotal + laborTotal) * consRate;
-        const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
+        lineItems.push({
+          desc: 'اجرت نصب دوربین‌ها، راه‌اندازی دستگاه ضبط، انتقال تصویر و کابل‌کشی',
+          qty: '۱ پروژه',
+          amount: laborTotal,
+        });
 
-        const recLabel = isIp ? 'NVR' : 'DVR';
-        const pwrLabel = isIp ? 'سوییچ PoE' : 'پاور مرکزی';
+        const consumablesTotal = (equipmentTotal + laborTotal) * consRate;
+        lineItems.push({
+          desc: `اقلام مصرفی ریز و استهلاک (${toFa(settings.consumables_percent)}٪)`,
+          qty: 'سرشکن',
+          amount: consumablesTotal,
+        });
+
+        const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
 
         return {
           id: t.id,
@@ -1524,14 +1915,11 @@
           equipmentTotal,
           laborTotal,
           consumablesTotal,
+          lineItems,
           executionNote: c.hiddenPath
-            ? 'کابل‌کشی تمیز تسلادیسون از مسیر مخفی (سقف کاذب/نور مخفی) — کاهش چشمگیر هزینه داکت'
-            : `شامل خرید و اجرای ${toFa(c.cable)} متر داکت محافظ کابل روی دیوار`,
-          items: [
-            `${toFa(c.dome)} دوربین دام + ${toFa(c.bullet)} دوربین بالت (${c.tech.toUpperCase()}) + کم‌باکس و فیش‌ها`,
-            `دستگاه ${recLabel} ${toFa(ch)} کانال + هارد وسترن بنفش ${toFa(c.hdd)}TB + ${pwrLabel}`,
-            `${c.rack ? 'رک فلزی + ' : ''}${c.modem ? 'مودم 4G آنلاک + ' : ''}${toFa(c.cable)} متر کابل`,
-          ],
+            ? 'کابل‌کشی مهندسی و تمیز از مسیر مخفی (سقف کاذب/نور مخفی) جهت حفظ زیبایی ساختمان و حذف هزینه داکت اضافه.'
+            : `شامل تامین و اجرای ${toFa(c.cable)} متر داکت استاندارد روی دیوار به همراه کم‌باکس جهت مخفی‌سازی فیش‌ها.`,
+          summaryText: `${toFa(c.dome)} دام + ${toFa(c.bullet)} بالت (${c.tech.toUpperCase()})، ${recLabel} ${toFa(ch)} کانال، هارد ${toFa(c.hdd)}TB، ${toFa(c.cable)} متر کابل${c.rack ? '، رک' : ''}${c.modem ? '، مودم 4G' : ''}`,
         };
       });
     }
@@ -1545,25 +1933,52 @@
         none: { label: 'بدون قفل برقی', price: 0, wage: 0 },
         kavian: { label: 'قفل برقی کاویان', price: prices.lock_kavian, wage: settings.wage_lock },
         utab: { label: 'قفل برقی یوتاب', price: prices.lock_utab, wage: settings.wage_lock },
-        cisa: { label: 'قفل برقی سینا / چیزا ایتالیا', price: prices.lock_cisa, wage: settings.wage_lock },
+        cisa: { label: 'قفل برقی سینا ایتالیا', price: prices.lock_cisa, wage: settings.wage_lock },
       };
       const lockInfo = lockMap[j.lock];
       const infraCost = j.infraReady ? 0 : settings.jack_infra_cost;
       const gateText = j.gate === 'double' ? 'دولنگه (دوبازو)' : 'تک‌لنگه (تک‌بازو)';
       const ratio = j.gate === 'single' ? (prices.jack_single_ratio || 70) / 100 : 1;
 
-      // Install-only mode -> single transparent estimate card
       if (j.supply === 'installOnly') {
-        const equipmentTotal = lockInfo.price * profitMult + infraCost;
+        const lineItems = [];
+        if (!j.infraReady) {
+          lineItems.push({
+            desc: 'لوازم زیرسازی استاندارد (ناودونی ۸، میلگرد، کابل ۳×۱ و سیم زوج)',
+            qty: '۱ پک',
+            amount: infraCost,
+          });
+        }
+        if (lockInfo.price > 0) {
+          lineItems.push({
+            desc: lockInfo.label,
+            qty: '۱ عدد',
+            amount: lockInfo.price * profitMult,
+          });
+        }
+        const equipmentTotal = lineItems.reduce((sum, x) => sum + x.amount, 0);
         const laborTotal = settings.wage_jack_only + lockInfo.wage;
+
+        lineItems.push({
+          desc: `اجرت نصب تخصصی جک ${gateText} (تامین جک توسط مشتری)${lockInfo.wage > 0 ? ' + نصب قفل برقی' : ''}`,
+          qty: '۱ پروژه',
+          amount: laborTotal,
+        });
+
         const consumablesTotal = (equipmentTotal + laborTotal) * consRate;
+        lineItems.push({
+          desc: `اقلام مصرفی ریز، الکترود، صفحه برش و استهلاک (${toFa(settings.consumables_percent)}٪)`,
+          qty: 'سرشکن',
+          amount: consumablesTotal,
+        });
+
         const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
 
         return [
           {
             id: 'installOnly',
-            title: 'اجرت نصب تخصصی جک (جک از مشتری)',
-            subtitle: `نصب مهندسی، تراز دقیق و تنظیم مدار فرمان برای درب ${gateText}`,
+            title: 'فقط نصب تخصصی (جک از مشتری)',
+            subtitle: `نصب مهندسی، تراز دقیق بازوها و تنظیم مدار فرمان برای درب ${gateText}`,
             highlighted: true,
             badge: 'برآورد شفاف نصب',
             total: grandTotal,
@@ -1572,31 +1987,27 @@
             equipmentTotal,
             laborTotal,
             consumablesTotal,
+            lineItems,
             executionNote: j.infraReady
-              ? 'زیرسازی از قبل آماده است — بدون هزینه اضافه زیرسازی'
-              : `شامل ${formatExactToman(infraCost)} تومان لوازم زیرسازی (ناودونی، میلگرد، کابل ۳×۱ و سیم زوج)`,
-            items: [
-              `اجرت نصب تخصصی جک ${gateText} (تامین جک توسط کارفرما)`,
-              j.infraReady ? 'زیرسازی آماده است (۰ تومان)' : 'تامین و اجرای کامل زیرسازی استاندارد',
-              lockInfo.label + (lockInfo.wage > 0 ? ' (همراه با اجرت نصب قفل)' : ''),
-            ],
+              ? 'زیرسازی از قبل آماده است — بدون هزینه اضافه زیرسازی.'
+              : `شامل تامین کامل لوازم زیرسازی (${formatExactToman(infraCost)} تومان) جهت استحکام و طول عمر بازوها.`,
+            summaryText: `فقط نصب جک ${gateText}، ${j.infraReady ? 'زیرسازی آماده' : 'با لوازم زیرسازی'}، ${lockInfo.label}`,
           },
         ];
       }
 
-      // Buy + Install mode -> 3 tier cards
       const tiers = [
         {
           id: 'eco',
           title: 'بسته اقتصادی',
-          subtitle: 'پک کامل جک اقتصادی معتبر، مناسب تردد معمولی',
+          subtitle: 'پک کامل جک اقتصادی معتبر، مناسب تردد معمولی ساختمان',
           basePack: prices.jack_eco * ratio,
           highlighted: false,
           badge: '',
         },
         {
           id: 'std',
-          title: 'پیشنهادی تسلادیسون (استاندارد)',
+          title: 'پیشنهادی تسلادیسون',
           subtitle: 'پک کامل پرقدرت و بادوام برای ساختمان‌های مسکونی و پرتردد',
           basePack: prices.jack_std * ratio,
           highlighted: true,
@@ -1613,9 +2024,46 @@
       ];
 
       return tiers.map((t) => {
-        const equipmentTotal = (t.basePack + lockInfo.price) * profitMult + infraCost;
+        const lineItems = [
+          {
+            desc: `پک کامل جک ${gateText} (${t.title}) شامل بازو، مدار فرمان، چشمی، فلاشر و ریموت`,
+            qty: '۱ پک',
+            amount: t.basePack * profitMult,
+          },
+        ];
+
+        if (!j.infraReady) {
+          lineItems.push({
+            desc: 'لوازم زیرسازی استاندارد (ناودونی ۸، میلگرد، کابل ۳×۱ و سیم زوج)',
+            qty: '۱ پک',
+            amount: infraCost,
+          });
+        }
+
+        if (lockInfo.price > 0) {
+          lineItems.push({
+            desc: `${lockInfo.label} (محافظ بازوهای جک)`,
+            qty: '۱ عدد',
+            amount: lockInfo.price * profitMult,
+          });
+        }
+
+        const equipmentTotal = lineItems.reduce((sum, x) => sum + x.amount, 0);
         const laborTotal = settings.wage_jack_with_buy + lockInfo.wage;
+
+        lineItems.push({
+          desc: `اجرت نصب ویژه (با تخفیف خرید از تسلادیسون)${lockInfo.wage > 0 ? ' + نصب هماهنگ قفل برقی' : ''}`,
+          qty: '۱ پروژه',
+          amount: laborTotal,
+        });
+
         const consumablesTotal = (equipmentTotal + laborTotal) * consRate;
+        lineItems.push({
+          desc: `اقلام مصرفی ریز، الکترود، صفحه برش و استهلاک (${toFa(settings.consumables_percent)}٪)`,
+          qty: 'سرشکن',
+          amount: consumablesTotal,
+        });
+
         const grandTotal = equipmentTotal + laborTotal + consumablesTotal;
 
         return {
@@ -1630,21 +2078,24 @@
           equipmentTotal,
           laborTotal,
           consumablesTotal,
+          lineItems,
           executionNote: j.infraReady
-            ? 'زیرسازی آماده است + تخفیف ویژه اجرت نصب به دلیل خرید پک کامل از تسلادیسون'
-            : `شامل لوازم زیرسازی (${formatExactToman(infraCost)} تومان) + تخفیف اجرت نصب تسلادیسون`,
-          items: [
-            `پک کامل جک ${gateText} (بازو، مدار فرمان، چشمی، فلاشر، ریموت)`,
-            j.infraReady ? 'زیرسازی از قبل آماده است' : 'تامین لوازم زیرسازی (ناودونی، میلگرد، کابل)',
-            lockInfo.label + (lockInfo.wage > 0 ? ' + نصب هماهنگ با ریموت' : ''),
-          ],
+            ? 'زیرسازی آماده است + تخفیف ویژه اجرت نصب به دلیل خرید پک کامل از تسلادیسون.'
+            : `شامل لوازم زیرسازی استاندارد (${formatExactToman(infraCost)} تومان) + تخفیف ویژه اجرت نصب تسلادیسون.`,
+          summaryText: `خرید و نصب جک ${gateText} (${t.title})، ${j.infraReady ? 'زیرسازی آماده' : 'با لوازم زیرسازی'}، ${lockInfo.label}`,
         };
       });
     }
 
     // =========================================================================
-    // 6. RENDER ESTIMATE CARDS & COPY SUMMARY
+    // 6. RENDER TIER CARDS + OFFICIAL PRE-INVOICE CARD
     // =========================================================================
+    function getServiceTitleFa() {
+      if (activeService === 'alarm') return 'دزدگیر اماکن';
+      if (activeService === 'cctv') return 'دوربین مداربسته';
+      return 'جک درب پارکینگ';
+    }
+
     function calculateAndRender(shouldScroll = true) {
       let quotes = null;
       if (activeService === 'alarm') quotes = computeAlarmQuotes();
@@ -1657,11 +2108,11 @@
       }
 
       lastQuotes = quotes;
-      const defaultSelected = quotes.find((q) => q.highlighted) || quotes[0];
-      selectedQuote = defaultSelected;
+      currentEstimateCode = generateEstimateCode();
+      selectedQuote = quotes.find((q) => q.highlighted) || quotes[0];
 
-      renderQuoteCards(quotes);
-      updateLeadSelectedBadge(defaultSelected);
+      renderTierCards(quotes);
+      renderOfficialInvoice(selectedQuote);
 
       const sec = document.getElementById('resultsSection');
       sec.classList.remove('hidden');
@@ -1671,129 +2122,101 @@
       }
     }
 
-    function renderQuoteCards(quotes) {
+    function renderTierCards(quotes) {
       const grid = document.getElementById('resultsGrid');
       grid.className =
         quotes.length === 1
-          ? 'grid grid-cols-1 max-w-xl mx-auto gap-5 mb-5'
-          : 'grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5';
+          ? 'grid grid-cols-1 max-w-xl mx-auto gap-4'
+          : 'grid grid-cols-1 lg:grid-cols-3 gap-4';
 
       grid.innerHTML = quotes
         .map((q) => {
           const isSelected = selectedQuote && selectedQuote.id === q.id;
-          const borderStyle = q.highlighted
-            ? 'border-2 border-orange shadow-lg shadow-orange/15 ring-1 ring-orange/30'
-            : isSelected
-            ? 'border-2 border-navy shadow-md'
-            : 'border border-slate-200 shadow-sm';
-
-          const itemsHtml = q.items
-            .map(
-              (line) => `
-              <li class="flex items-start gap-2 text-xs text-metallic leading-relaxed">
-                <span class="w-1.5 h-1.5 rounded-full bg-orange shrink-0 mt-1.5"></span>
-                <span>${line}</span>
-              </li>`
-            )
-            .join('');
+          const borderClass = isSelected
+            ? 'border-2 border-navy ring-2 ring-orange/40 shadow-lg'
+            : q.highlighted
+            ? 'border-2 border-orange shadow-md'
+            : 'border border-slate-200 hover:border-navy/40 shadow-sm';
 
           return `
-            <div class="bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative transition-all ${borderStyle}">
+            <button
+              type="button"
+              onclick="selectTier('${q.id}')"
+              class="text-right bg-white rounded-3xl p-5 flex flex-col justify-between relative transition-all ${borderClass}"
+            >
               ${
                 q.badge
-                  ? `<div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-orange text-navy text-xs font-extrabold shadow-sm">
-                      ${q.badge}
-                    </div>`
+                  ? `<span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-orange text-navy text-xs font-extrabold shadow-sm">${q.badge}</span>`
                   : ''
               }
-
-              <div>
-                <div class="pt-1 mb-4">
-                  <h3 class="text-lg font-extrabold text-navy">${q.title}</h3>
-                  <p class="text-xs text-metallic mt-1 leading-relaxed">${q.subtitle}</p>
+              <div class="w-full">
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <h3 class="text-base sm:text-lg font-extrabold text-navy">${q.title}</h3>
+                  ${
+                    isSelected
+                      ? '<span class="px-2.5 py-0.5 rounded-lg bg-navy text-white text-[11px] font-bold">فعال در فاکتور</span>'
+                      : ''
+                  }
                 </div>
-
-                <!-- Price Range Box -->
-                <div class="p-4 rounded-2xl bg-softbg border border-slate-200 mb-4">
-                  <div class="text-[11px] font-bold text-metallic mb-1">برآورد تقریبی کل (±۵٪ نوسان بازار):</div>
-                  <div class="text-lg sm:text-xl font-extrabold text-navy leading-snug">
-                    ${formatRangeToman(q.min)}
-                    <span class="text-xs font-bold text-metallic mx-1">تا</span>
-                    <span class="text-orange-dark">${formatRangeToman(q.max)}</span>
-                    <span class="text-xs font-bold text-navy mr-1">تومان</span>
-                  </div>
-                </div>
-
-                <!-- Clear Itemized Breakdown -->
-                <div class="rounded-2xl border border-slate-200 divide-y divide-slate-100 mb-4 text-xs">
-                  <div class="flex items-center justify-between px-3.5 py-2.5">
-                    <span class="text-metallic font-medium">تجهیزات و متریال</span>
-                    <span class="font-extrabold text-navy">${formatExactToman(q.equipmentTotal)} تومان</span>
-                  </div>
-                  <div class="flex items-center justify-between px-3.5 py-2.5">
-                    <span class="text-metallic font-medium">اجرت نصب و راه‌اندازی</span>
-                    <span class="font-extrabold text-navy">${formatExactToman(q.laborTotal)} تومان</span>
-                  </div>
-                  <div class="flex items-center justify-between px-3.5 py-2.5">
-                    <span class="text-metallic font-medium">لوازم مصرفی ریز (${toFa(settings.consumables_percent)}٪)</span>
-                    <span class="font-extrabold text-navy">${formatExactToman(q.consumablesTotal)} تومان</span>
-                  </div>
-                </div>
-
-                <!-- Execution Highlight -->
-                <div class="p-3 rounded-xl bg-navy/[0.04] border-r-4 border-orange text-xs text-navy leading-relaxed mb-4">
-                  ${q.executionNote}
-                </div>
-
-                <!-- Expandable / Clear Details -->
-                <details open class="mb-5 group">
-                  <summary class="cursor-pointer text-xs font-extrabold text-navy mb-2 select-none list-none flex items-center justify-between">
-                    <span>جزئیات اقلام این بسته</span>
-                    <span class="text-orange text-[11px]">مشاهده</span>
-                  </summary>
-                  <ul class="space-y-1.5 pt-1">
-                    ${itemsHtml}
-                  </ul>
-                </details>
+                <p class="text-xs text-metallic mt-1.5 leading-relaxed">${q.subtitle}</p>
               </div>
 
-              <button
-                type="button"
-                onclick="selectTierForLead('${q.id}')"
-                class="w-full py-3 px-4 rounded-xl text-sm font-extrabold transition-all active:scale-95 ${
-                  isSelected
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'bg-softbg hover:bg-navy hover:text-white text-navy border border-slate-200'
-                }"
-              >
-                ${isSelected ? 'بسته انتخاب‌شده برای تماس' : 'انتخاب این بسته برای مشاوره'}
-              </button>
-            </div>
+              <div class="w-full mt-4 pt-3.5 border-t border-slate-100">
+                <div class="text-[11px] text-metallic font-medium">برآورد کل (±۵٪ نوسان بازار):</div>
+                <div class="text-base sm:text-lg font-extrabold text-navy mt-0.5">
+                  ${formatRangeToman(q.min)}
+                  <span class="text-xs font-bold text-metallic mx-1">تا</span>
+                  <span class="text-orange-dark">${formatRangeToman(q.max)}</span>
+                  <span class="text-xs font-bold text-navy mr-1">تومان</span>
+                </div>
+              </div>
+            </button>
           `;
         })
         .join('');
     }
 
-    function updateLeadSelectedBadge(q) {
-      document.getElementById('selectedTierBadge').textContent =
-        `بسته انتخابی: ${q.title} (${formatRangeToman(q.min)} تا ${formatRangeToman(q.max)} تومان)`;
+    function renderOfficialInvoice(q) {
+      document.getElementById('invDate').textContent = getPersianDateOnly();
+      document.getElementById('invCode').textContent = currentEstimateCode;
+      document.getElementById('invServiceBadge').textContent = getServiceTitleFa();
+      document.getElementById('invTierBadge').textContent = q.title;
+      document.getElementById('invTierDesc').textContent = q.subtitle;
+      document.getElementById('invTotalRange').innerHTML =
+        `${formatRangeToman(q.min)} <span class="text-xs font-bold text-metallic mx-1">تا</span> <span class="text-orange-dark">${formatRangeToman(q.max)}</span> <span class="text-xs font-bold text-navy">تومان</span>`;
+
+      const tbody = document.getElementById('invItemsBody');
+      tbody.innerHTML = q.lineItems
+        .map(
+          (item, idx) => `
+          <tr class="hover:bg-softbg/50 transition-colors">
+            <td class="py-3 px-4 text-center font-bold text-metallic">${toFa(idx + 1)}</td>
+            <td class="py-3 px-4 font-medium text-navy">${item.desc}</td>
+            <td class="py-3 px-4 text-center text-metallic whitespace-nowrap">${item.qty}</td>
+            <td class="py-3 px-4 text-left font-extrabold text-navy whitespace-nowrap">${formatExactToman(item.amount)}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      document.getElementById('invSumEquip').textContent = `${formatExactToman(q.equipmentTotal)} تومان`;
+      document.getElementById('invSumLabor').textContent = `${formatExactToman(q.laborTotal)} تومان`;
+      document.getElementById('invSumConsLabel').textContent = `سرشکن لوازم مصرفی ریز (${toFa(settings.consumables_percent)}٪)`;
+      document.getElementById('invSumCons').textContent = `${formatExactToman(q.consumablesTotal)} تومان`;
+      document.getElementById('invExecNote').textContent = q.executionNote;
     }
 
-    function selectTierForLead(tierId) {
+    function selectTier(tierId) {
       if (!lastQuotes) return;
       const found = lastQuotes.find((q) => q.id === tierId);
       if (!found) return;
       selectedQuote = found;
-      renderQuoteCards(lastQuotes);
-      updateLeadSelectedBadge(found);
-      document.getElementById('leadCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('leadPhone').focus();
+      renderTierCards(lastQuotes);
+      renderOfficialInvoice(found);
     }
 
-    function getServiceTitleFa() {
-      if (activeService === 'alarm') return 'دزدگیر اماکن';
-      if (activeService === 'cctv') return 'دوربین مداربسته';
-      return 'جک درب پارکینگ';
+    function printInvoice() {
+      window.print();
     }
 
     function copyQuoteSummary() {
@@ -1801,18 +2224,19 @@
       const q = selectedQuote;
 
       const summary = [
-        '⚡ پیش‌فاکتور آنلاین تسلادیسون (TeslaDison)',
+        '⚡ پیش‌فاکتور هوشمند تسلادیسون (TeslaDison)',
         'تسلادیسون، آخرین مرحله امنیت.',
+        `کد استعلام: ${currentEstimateCode} | تاریخ: ${getPersianDateOnly()}`,
         '-----------------------------------',
         `📌 خدمت: ${getServiceTitleFa()}`,
         `🏷️ بسته انتخابی: ${q.title}`,
         `💰 برآورد تقریبی: ${formatRangeToman(q.min)} تا ${formatRangeToman(q.max)} تومان`,
         `• تجهیزات و متریال: ${formatExactToman(q.equipmentTotal)} تومان`,
         `• اجرت نصب: ${formatExactToman(q.laborTotal)} تومان`,
-        `• اقلام مصرفی ریز: ${formatExactToman(q.consumablesTotal)} تومان`,
-        `🛠️ جزئیات: ${q.items.join(' | ')}`,
+        `• لوازم مصرفی ریز: ${formatExactToman(q.consumablesTotal)} تومان`,
+        `🛠️ جزئیات: ${q.summaryText}`,
         '-----------------------------------',
-        'پوشش خدمات فنی و نصب تخصصی: تهران و البرز',
+        'خدمات تخصصی فنی و امنیتی: تهران و البرز',
       ].join('\n');
 
       const ta = document.createElement('textarea');
@@ -1840,7 +2264,7 @@
     }
 
     // =========================================================================
-    // 7. LIVE LEAD CAPTURE (POST TO GOOGLE SHEETS)
+    // 7. LEAD SUBMISSION (POST TO GOOGLE APPS SCRIPT)
     // =========================================================================
     async function handleLeadSubmit(e) {
       e.preventDefault();
@@ -1871,10 +2295,9 @@
         service: getServiceTitleFa(),
         tier: q ? q.title : '-',
         estimate: q ? `${formatRangeToman(q.min)} تا ${formatRangeToman(q.max)} تومان` : '-',
-        details: q ? q.items.join(' | ') : '-',
+        details: q ? `[${currentEstimateCode}] ${q.summaryText}` : '-',
       };
 
-      // Loading state
       btn.disabled = true;
       spinner.classList.remove('hidden');
       checkIcon.classList.add('hidden');
@@ -1893,14 +2316,6 @@
         sentLive = false;
       }
 
-      // Save in current session list
-      sessionLeads.unshift({
-        time: getNowFa(),
-        ...payload,
-      });
-      document.getElementById('sessionLeadsCount').textContent = toFa(sessionLeads.length);
-
-      // Restore button
       btn.disabled = false;
       spinner.classList.add('hidden');
       checkIcon.classList.remove('hidden');
@@ -1909,20 +2324,20 @@
       nameInput.value = '';
       phoneInput.value = '';
       successMsg.textContent = sentLive
-        ? 'درخواست شما با موفقیت به سیستم آنلاین تسلادیسون ارسال شد. کارشناسان ما در اولین فرصت با شما تماس می‌گیرند.'
-        : 'درخواست شما در همین نشست ذخیره شد. لطفاً از اتصال اینترنت خود مطمئن شوید.';
+        ? `کد استعلام ${currentEstimateCode} به همراه شماره شما در سیستم تسلادیسون ثبت شد. کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.`
+        : 'اتصال به اینترنت برقرار نبود؛ لطفاً دوباره تلاش کنید.';
       successBox.classList.remove('hidden');
       showToast('درخواست تماس شما با موفقیت ثبت شد.');
     }
 
     // =========================================================================
-    // 8. SETTINGS & SYNC MODAL
+    // 8. SETTINGS MODAL (3 TABS: SHEETS, 37 PRICES, 14 SETTINGS)
     // =========================================================================
     function openSettingsModal() {
       document.getElementById('sheetUrlField').value = getActiveSheetUrl();
       document.getElementById('modalSyncFeedback').classList.add('hidden');
-      renderModalPrices();
-      renderSessionLeadsTable();
+      renderAllPricesEditor();
+      renderAllSettingsEditor();
       switchModalTab('sheets');
       document.getElementById('settingsModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1934,7 +2349,7 @@
     }
 
     function switchModalTab(tab) {
-      ['sheets', 'prices', 'leads'].forEach((t) => {
+      ['sheets', 'prices', 'settings'].forEach((t) => {
         const panel = document.getElementById(`mPanel-${t}`);
         const btn = document.getElementById(`mTabBtn-${t}`);
         if (t === tab) {
@@ -1965,7 +2380,8 @@
         ? `همگام‌سازی موفق! ${toFa(res.count)} قیمت و تنظیمات از گوگل شیت دریافت شد.`
         : 'خطا در دریافت اطلاعات از گوگل شیت. اتصال اینترنت یا دسترسی لینک را بررسی کنید.';
       fb.classList.remove('hidden');
-      renderModalPrices();
+      renderAllPricesEditor();
+      renderAllSettingsEditor();
     }
 
     async function saveSheetUrlSetting() {
@@ -1981,99 +2397,78 @@
       showToast('تنظیمات اتصال ذخیره شد.');
     }
 
-    function renderModalPrices() {
-      document.getElementById('inp-profit_percent').value = settings.profit_percent;
-      document.getElementById('inp-consumables_percent').value = settings.consumables_percent;
-      updateModalSliders();
-
-      const grid = document.getElementById('keyPricesGrid');
-      grid.innerHTML = KEY_PRICE_FIELDS.map(
-        (f) => `
-          <div class="p-3 rounded-xl bg-softbg border border-slate-200">
-            <label for="kp-${f.key}" class="block text-[11px] font-bold text-navy mb-1.5">${f.label}</label>
-            <input
-              id="kp-${f.key}"
-              type="number"
-              step="100000"
-              value="${prices[f.key]}"
-              dir="ltr"
-              class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-bold text-navy text-right focus:outline-none focus:border-navy"
-            />
-          </div>
-        `
+    function renderAllPricesEditor() {
+      const container = document.getElementById('allPricesContainer');
+      container.innerHTML = PRICE_GROUPS.map(
+        (grp) => `
+          <div>
+            <h4 class="text-sm font-extrabold text-navy border-b border-slate-200 pb-2 mb-3">${grp.title}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${grp.items
+                .map(
+                  (f) => `
+                <div class="p-3 rounded-xl bg-softbg border border-slate-200">
+                  <label for="pr-${f.key}" class="block text-[11px] font-bold text-navy mb-1.5">${f.label}</label>
+                  <input
+                    id="pr-${f.key}"
+                    type="number"
+                    step="${f.key === 'jack_single_ratio' ? 1 : 50000}"
+                    value="${prices[f.key]}"
+                    dir="ltr"
+                    class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-bold text-navy text-right focus:outline-none focus:border-navy"
+                  />
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>`
       ).join('');
     }
 
-    function updateModalSliders() {
-      document.getElementById('lbl-profit_percent').textContent = `${toFa(document.getElementById('inp-profit_percent').value)}٪`;
-      document.getElementById('lbl-consumables_percent').textContent = `${toFa(document.getElementById('inp-consumables_percent').value)}٪`;
+    function renderAllSettingsEditor() {
+      const container = document.getElementById('allSettingsContainer');
+      container.innerHTML = SETTING_META.map(
+        (s) => `
+          <div class="p-3.5 rounded-xl bg-softbg border border-slate-200">
+            <label for="st-${s.key}" class="block text-xs font-bold text-navy mb-1.5">${s.label}</label>
+            <input
+              id="st-${s.key}"
+              type="number"
+              step="${s.step}"
+              value="${settings[s.key]}"
+              dir="ltr"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-bold text-navy text-right focus:outline-none focus:border-navy"
+            />
+          </div>`
+      ).join('');
     }
 
     function saveLocalTestPrices() {
-      settings.profit_percent = Number(document.getElementById('inp-profit_percent').value);
-      settings.consumables_percent = Number(document.getElementById('inp-consumables_percent').value);
-
-      KEY_PRICE_FIELDS.forEach((f) => {
-        const v = Number(document.getElementById(`kp-${f.key}`).value);
-        if (!isNaN(v) && v > 0) prices[f.key] = v;
+      Object.keys(DEFAULT_PRICES).forEach((k) => {
+        const el = document.getElementById(`pr-${k}`);
+        if (el) {
+          const v = Number(el.value);
+          if (!isNaN(v) && v >= 0) prices[k] = v;
+        }
       });
-
-      showToast('تغییرات موقت برای تست اعمال شد.');
+      showToast('قیمت‌های تست ذخیره و در محاسبه‌گر اعمال شد.');
       if (!document.getElementById('resultsSection').classList.contains('hidden')) {
         calculateAndRender(false);
       }
     }
 
-    function renderSessionLeadsTable() {
-      const tbody = document.getElementById('sessionLeadsBody');
-      if (sessionLeads.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="p-6 text-center text-metallic text-xs">
-              هنوز هیچ درخواستی در این نشست ثبت نشده است.
-            </td>
-          </tr>`;
-        return;
+    function saveLocalTestSettings() {
+      Object.keys(DEFAULT_SETTINGS).forEach((k) => {
+        const el = document.getElementById(`st-${k}`);
+        if (el) {
+          const v = Number(el.value);
+          if (!isNaN(v) && v >= 0) settings[k] = v;
+        }
+      });
+      showToast('تنظیمات سود و اجرت ذخیره و در محاسبه‌گر اعمال شد.');
+      if (!document.getElementById('resultsSection').classList.contains('hidden')) {
+        calculateAndRender(false);
       }
-
-      tbody.innerHTML = sessionLeads
-        .map(
-          (l) => `
-          <tr class="hover:bg-softbg/70 transition-colors">
-            <td class="p-3 text-metallic whitespace-nowrap">${l.time}</td>
-            <td class="p-3 font-bold text-navy">${l.name}</td>
-            <td class="p-3 font-extrabold text-navy whitespace-nowrap" dir="ltr">${toFa(l.phone)}</td>
-            <td class="p-3">
-              <div class="font-bold text-navy">${l.service}</div>
-              <div class="text-[11px] text-metallic">${l.tier}</div>
-            </td>
-            <td class="p-3 font-bold text-orange-dark whitespace-nowrap">${l.estimate}</td>
-          </tr>`
-        )
-        .join('');
-    }
-
-    function downloadSessionLeadsCSV() {
-      if (sessionLeads.length === 0) {
-        showToast('هنوز مشتری‌ای در این نشست ثبت نشده است.');
-        return;
-      }
-      const headers = ['تاریخ و ساعت', 'نام', 'شماره تماس', 'خدمت', 'بسته انتخابی', 'برآورد قیمت', 'جزئیات'];
-      const rows = sessionLeads.map((l) => [l.time, l.name, l.phone, l.service, l.tier, l.estimate, l.details]);
-      const csv = [headers, ...rows]
-        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-        .join('\n');
-
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'tesladison-leads.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('فایل اکسل (CSV) دانلود شد.');
     }
 
     document.getElementById('settingsModal').addEventListener('click', (e) => {
